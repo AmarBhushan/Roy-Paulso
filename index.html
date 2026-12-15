@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roy's Harbourbuilt | Sydney Concreting, Excavation &amp; Formwork Specialists</title>
+  <meta name="description" content="Roy's Harbourbuilt — Sydney's trusted concreting, excavation, and structural formwork specialists. Commercial and residential civil works across Greater Sydney." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            slateDark: '#0f172a',
+            slateMid: '#1e293b',
+            amberAccent: '#f59e0b',
+            amberHover: '#d97706',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Blueprint geometric background pattern for dark architectural sections */
+    .blueprint-grid {
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(to right, rgba(245, 158, 11, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 158, 11, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Subtle range slider styling for the estimate calculator */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #334155;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 3px solid #0f172a;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 3px solid #0f172a;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-amber-500 selection:text-slate-900">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-amber-500 flex items-center justify-center shadow-md group-hover:bg-amber-400 transition">
+            <!-- Inline SVG Architectural Crane / Beam Icon -->
+            <svg class="w-6 h-6 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-white font-extrabold text-lg tracking-tight leading-none">ROY'S HARBOURBUILT</span>
+            <span class="block text-amber-500 font-semibold text-xs tracking-widest uppercase mt-0.5">Civil &amp; Structural</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#services" class="hover:text-amber-400 transition">Services</a>
+          <a href="#calculator" class="hover:text-amber-400 transition">Estimator</a>
+          <a href="#projects" class="hover:text-amber-400 transition">Projects</a>
+          <a href="#fleet" class="hover:text-amber-400 transition">Fleet &amp; Areas</a>
+          <a href="#quote" class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold shadow-sm transition">
+            Get a Free Quote
+          </a>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu"
+          class="md:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 pt-3 pb-5 space-y-2">
+      <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-amber-400 font-medium">Services</a>
+      <a href="#calculator" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-amber-400 font-medium">Instant Estimator</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-amber-400 font-medium">Sydney Projects</a>
+      <a href="#fleet" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-amber-400 font-medium">Fleet &amp; Service Areas</a>
+      <a href="#quote" class="mobile-nav-link block text-center mt-2 px-4 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold">Get a Free Quote</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative blueprint-grid text-white overflow-hidden">
+    <!-- Subtle Background Image Overlay -->
+    <div class="absolute inset-0 opacity-20 pointer-events-none">
+      <img
+        src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80"
+        alt="Sydney commercial construction site"
+        class="w-full h-full object-cover"
+        onerror="this.style.display='none'"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-900/60"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+      <div class="max-w-3xl">
+        <!-- Location Eyebrow -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-wider mb-6">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          Servicing Greater Sydney &amp; NSW
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white">
+          Sydney's Trusted <span class="text-amber-500">Concreting, Excavation</span> &amp; Formwork Specialists
+        </h1>
+
+        <p class="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+          Precision civil earthworks, architectural formwork, and structural concrete slabs delivered on schedule and to Australian Standards for residential and commercial builders.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+          <a href="#calculator" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold text-base shadow-lg shadow-amber-500/20 transition">
+            Calculate Instant Estimate
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="#quote" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-base transition">
+            Request Site Inspection
+          </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="mt-10 flex flex-wrap gap-3 sm:gap-4 text-xs sm:text-sm font-semibold text-slate-200">
+          <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700/80 px-3.5 py-2 rounded-lg">
+            <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            NSW Fair Trading Licensed
+          </div>
+          <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700/80 px-3.5 py-2 rounded-lg">
+            <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            $20M Public Liability
+          </div>
+          <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700/80 px-3.5 py-2 rounded-lg">
+            <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            Commercial &amp; Residential
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Stat Counters -->
+      <div id="stats-strip" class="mt-14 pt-10 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-6">
+          <div class="text-3xl sm:text-4xl font-black text-amber-500">
+            <span class="stat-counter" data-target="850" data-suffix="+">0</span>
+          </div>
+          <p class="mt-1 text-sm font-medium text-slate-300">Sydney Projects Completed</p>
+        </div>
+        <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-6">
+          <div class="text-3xl sm:text-4xl font-black text-amber-500">
+            <span class="stat-counter" data-target="45000" data-suffix="+">0</span>
+            <span class="text-xl font-bold text-amber-400">m&sup3;</span>
+          </div>
+          <p class="mt-1 text-sm font-medium text-slate-300">Structural Concrete Poured</p>
+        </div>
+        <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-6">
+          <div class="text-3xl sm:text-4xl font-black text-amber-500">
+            <span class="stat-counter" data-target="15" data-suffix="+">0</span>
+          </div>
+          <p class="mt-1 text-sm font-medium text-slate-300">Years Industry Experience</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE SERVICES SECTION ==================== -->
+  <section id="services" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Core Capabilities</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-black text-slate-900">End-to-End Civil &amp; Structural Trades</h2>
+        <p class="mt-3 text-slate-600">Select a division below to explore our Sydney concreting, excavation, and formwork capabilities.</p>
+      </div>
+
+      <!-- Service Tabs -->
+      <div class="mt-10 flex flex-wrap justify-center gap-3" role="tablist" aria-label="Service Divisions">
+        <button type="button" data-service-tab="concreting"
+          class="service-tab-btn px-6 py-3 rounded-xl font-bold text-sm sm:text-base transition shadow-sm bg-slate-900 text-amber-400 border-2 border-slate-900">
+          Concreting
+        </button>
+        <button type="button" data-service-tab="excavation"
+          class="service-tab-btn px-6 py-3 rounded-xl font-bold text-sm sm:text-base transition shadow-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-500">
+          Excavation
+        </button>
+        <button type="button" data-service-tab="formwork"
+          class="service-tab-btn px-6 py-3 rounded-xl font-bold text-sm sm:text-base transition shadow-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-500">
+          Formwork
+        </button>
+      </div>
+
+      <!-- Dynamic Service Panel Container -->
+      <div id="service-panel" class="mt-8 bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+        <!-- Populated dynamically via JS for crisp interactivity -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DYNAMIC INSTANT ESTIMATE CALCULATOR ==================== -->
+  <section id="calculator" class="py-20 blueprint-grid text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Budget Planning Tool</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-black text-white">Dynamic Instant Estimate Calculator</h2>
+        <p class="mt-3 text-slate-300">Get an indicative Sydney AUD price range and timeframe in seconds, then send your specs straight to our quoting team.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Controls (7 cols) -->
+        <div class="lg:col-span-7 bg-slate-800/90 border border-slate-700 rounded-2xl p-6 sm:p-8 space-y-6">
+          <!-- Step 1: Service Type -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">1. Choose Service Type</label>
+            <div class="grid grid-cols-3 gap-3">
+              <button type="button" data-calc-service="concreting"
+                class="calc-service-btn py-3 px-2 rounded-xl font-bold text-sm border-2 transition bg-amber-500 text-slate-900 border-amber-500">
+                Concreting
+              </button>
+              <button type="button" data-calc-service="excavation"
+                class="calc-service-btn py-3 px-2 rounded-xl font-bold text-sm border-2 transition bg-slate-900 text-slate-300 border-slate-700 hover:border-amber-500">
+                Excavation
+              </button>
+              <button type="button" data-calc-service="formwork"
+                class="calc-service-btn py-3 px-2 rounded-xl font-bold text-sm border-2 transition bg-slate-900 text-slate-300 border-slate-700 hover:border-amber-500">
+                Formwork
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Sub-type / Finish -->
+          <div>
+            <label for="calc-subtype" class="block text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
+              2. Select Sub-Type / Finish
+            </label>
+            <select id="calc-subtype"
+              class="w-full rounded-xl bg-slate-900 border border-slate-700 text-white px-4 py-3.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <!-- Step 3: Area / Volume Slider + Number Input -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="calc-quantity-input" id="calc-quantity-label" class="text-xs font-bold uppercase tracking-wider text-amber-400">
+                3. Project Area (m&sup2;)
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="calc-quantity-input" type="number" min="10" max="500" value="80"
+                  class="w-24 rounded-lg bg-slate-900 border border-slate-700 text-white text-right font-bold px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <span id="calc-unit-badge" class="text-sm font-bold text-slate-300">m&sup2;</span>
+              </div>
+            </div>
+            <input id="calc-quantity-slider" type="range" min="10" max="500" value="80" class="w-full mt-2" />
+            <div class="flex justify-between text-xs text-slate-400 mt-1.5">
+              <span id="calc-min-label">10 m&sup2;</span>
+              <span id="calc-max-label">500 m&sup2;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Result Summary Card (5 cols) -->
+        <div class="lg:col-span-5 bg-slate-900 border-2 border-amber-500/60 rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Indicative Sydney Estimate</span>
+            <span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-400 text-xs font-bold">AUD (Excl. GST)</span>
+          </div>
+
+          <div class="mt-6">
+            <p class="text-sm text-slate-400">Estimated Price Range</p>
+            <div id="calc-price-range" class="mt-1 text-3xl sm:text-4xl font-black text-white tracking-tight">
+              $9,600 – $12,400
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-2 gap-4">
+            <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700/70">
+              <p class="text-xs text-slate-400 font-medium">Est. Timeframe</p>
+              <p id="calc-timeframe" class="mt-1 text-base font-bold text-amber-400">3 – 5 Days</p>
+            </div>
+            <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700/70">
+              <p class="text-xs text-slate-400 font-medium">Selected Scope</p>
+              <p id="calc-scope-summary" class="mt-1 text-sm font-bold text-white truncate">Standard Slab</p>
+            </div>
+          </div>
+
+          <p class="mt-5 text-xs text-slate-400 leading-relaxed">
+            * Indicative guide based on typical Sydney metropolitan site access. Final fixed-price quotes are confirmed after site inspection and engineering review.
+          </p>
+
+          <button id="send-estimate-btn" type="button"
+            class="mt-6 w-full py-4 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
+            Send This Estimate to Quote Form
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FILTERABLE SYDNEY PROJECT GALLERY ==================== -->
+  <section id="projects" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Proven Track Record</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black text-slate-900">Recent Sydney Projects</h2>
+          <p class="mt-2 text-slate-600">Click any project card to inspect full site specifications and equipment deployed.</p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+          <button type="button" data-filter="all"
+            class="project-filter-btn px-4 py-2 rounded-lg text-sm font-bold transition bg-slate-900 text-amber-400">
+            All
+          </button>
+          <button type="button" data-filter="concreting"
+            class="project-filter-btn px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-700 border border-slate-200 hover:border-amber-500">
+            Concreting
+          </button>
+          <button type="button" data-filter="excavation"
+            class="project-filter-btn px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-700 border border-slate-200 hover:border-amber-500">
+            Excavation
+          </button>
+          <button type="button" data-filter="formwork"
+            class="project-filter-btn px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-700 border border-slate-200 hover:border-amber-500">
+            Formwork
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FLEET & SERVICE AREAS SECTION ==================== -->
+  <section id="fleet" class="py-20 bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Machinery Fleet (7 cols) -->
+        <div class="lg:col-span-7">
+          <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Owned &amp; Maintained Plant</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black text-white">Modern Fleet Ready to Mobilise</h2>
+          <p class="mt-3 text-slate-300">We own our core earthmoving and concreting plant, eliminating third-party hire delays across Sydney sites.</p>
+
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-lg text-white">1.7T – 20T Excavators</h3>
+              <p class="mt-1 text-sm text-slate-400">Zero-swing tight-access minis through to heavy rock-breaking 20-tonne units with hydraulic hammers &amp; augers.</p>
+            </div>
+
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-lg text-white">Tipper Trucks &amp; Bogies</h3>
+              <p class="mt-1 text-sm text-slate-400">6-tonne narrow-street tippers and 12-tonne bogie tippers for rapid spoil removal and VENM/ENM disposal.</p>
+            </div>
+
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-lg text-white">Laser Screeds &amp; Trowels</h3>
+              <p class="mt-1 text-sm text-slate-400">Precision laser-guided screeds and ride-on helicopter trowels for ultra-flat commercial warehouse slabs.</p>
+            </div>
+
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-lg text-white">Formwork Systems</h3>
+              <p class="mt-1 text-sm text-slate-400">Certified modular wall panels, heavy-duty shoring props, aluminium frames, and Class 2 off-form ply.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sydney Service Areas (5 cols) -->
+        <div class="lg:col-span-5 bg-slate-800/70 border border-slate-700 rounded-2xl p-6 sm:p-8">
+          <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Coverage Map</span>
+          <h3 class="mt-2 text-2xl font-black text-white">Sydney Regions We Service</h3>
+          <p class="mt-2 text-sm text-slate-300">Fast mobilisation from our central Sydney yard to all metropolitan council areas:</p>
+
+          <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+            <li class="flex items-center gap-3 bg-slate-900/70 px-4 py-3 rounded-xl border border-slate-700/70">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span class="font-semibold text-sm">Eastern Suburbs</span>
+              <span class="ml-auto text-xs text-slate-400">Bondi, Randwick, Coogee</span>
+            </li>
+            <li class="flex items-center gap-3 bg-slate-900/70 px-4 py-3 rounded-xl border border-slate-700/70">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span class="font-semibold text-sm">North Shore</span>
+              <span class="ml-auto text-xs text-slate-400">Mosman, Chatswood, Lane Cove</span>
+            </li>
+            <li class="flex items-center gap-3 bg-slate-900/70 px-4 py-3 rounded-xl border border-slate-700/70">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span class="font-semibold text-sm">Western Sydney</span>
+              <span class="ml-auto text-xs text-slate-400">Parramatta, Castle Hill, Penrith</span>
+            </li>
+            <li class="flex items-center gap-3 bg-slate-900/70 px-4 py-3 rounded-xl border border-slate-700/70">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span class="font-semibold text-sm">Inner West</span>
+              <span class="ml-auto text-xs text-slate-400">Marrickville, Balmain, Leichhardt</span>
+            </li>
+            <li class="flex items-center gap-3 bg-slate-900/70 px-4 py-3 rounded-xl border border-slate-700/70">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span class="font-semibold text-sm">Northern Beaches</span>
+              <span class="ml-auto text-xs text-slate-400">Manly, Brookvale, Mona Vale</span>
+            </li>
+            <li class="flex items-center gap-3 bg-slate-900/70 px-4 py-3 rounded-xl border border-slate-700/70">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span class="font-semibold text-sm">Sutherland Shire</span>
+              <span class="ml-auto text-xs text-slate-400">Cronulla, Miranda, Caringbah</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE QUOTE REQUEST FORM ==================== -->
+  <section id="quote" class="py-20 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Fast 24-Hour Turnaround</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-black text-slate-900">Request a Fixed-Price Quote</h2>
+        <p class="mt-2 text-slate-600">Share your Sydney site details below and our senior estimator will contact you to arrange an inspection.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-10">
+        <!-- Toast / Notice when prefilled from calculator -->
+        <div id="prefill-notice" class="hidden mb-6 p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm font-medium flex items-center gap-3">
+          <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Your estimate details have been pre-filled below. Complete your contact info to submit.</span>
+        </div>
+
+        <!-- Quote Form -->
+        <form id="quote-form" novalidate class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="q-name" class="block text-sm font-bold text-slate-800 mb-1.5">Full Name *</label>
+              <input id="q-name" name="name" type="text" required placeholder="e.g. Liam Henderson"
+                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+              <p class="error-msg hidden mt-1 text-xs font-medium text-red-600">Please enter your full name.</p>
+            </div>
+            <div>
+              <label for="q-phone" class="block text-sm font-bold text-slate-800 mb-1.5">Phone Number *</label>
+              <input id="q-phone" name="phone" type="tel" required placeholder="e.g. 0412 345 678"
+                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+              <p class="error-msg hidden mt-1 text-xs font-medium text-red-600">Please enter a valid Australian phone number.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="q-email" class="block text-sm font-bold text-slate-800 mb-1.5">Email Address *</label>
+              <input id="q-email" name="email" type="email" required placeholder="name@example.com.au"
+                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+              <p class="error-msg hidden mt-1 text-xs font-medium text-red-600">Please enter a valid email address.</p>
+            </div>
+            <div>
+              <label for="q-suburb" class="block text-sm font-bold text-slate-800 mb-1.5">Sydney Suburb *</label>
+              <input id="q-suburb" name="suburb" type="text" required placeholder="e.g. Bondi Junction, NSW 2022"
+                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+              <p class="error-msg hidden mt-1 text-xs font-medium text-red-600">Please enter your Sydney suburb.</p>
+            </div>
+          </div>
+
+          <div>
+            <label for="q-service" class="block text-sm font-bold text-slate-800 mb-1.5">Service Needed *</label>
+            <select id="q-service" name="service" required
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+              <option value="">Select a primary trade...</option>
+              <option value="Concreting">Concreting (Slabs, Driveways, Footings)</option>
+              <option value="Excavation">Excavation (Bulk, Tight-Access, Rock Breaking)</option>
+              <option value="Formwork">Formwork (Retaining Walls, Suspended Decks, Stairs)</option>
+              <option value="Full Civil Package">Full Civil Package (Excavation + Formwork + Concrete)</option>
+            </select>
+            <p class="error-msg hidden mt-1 text-xs font-medium text-red-600">Please select a service.</p>
+          </div>
+
+          <div>
+            <label for="q-details" class="block text-sm font-bold text-slate-800 mb-1.5">Project Details *</label>
+            <textarea id="q-details" name="details" rows="4" required
+              placeholder="Describe your site access, approximate dimensions, and target start date..."
+              class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"></textarea>
+            <p class="error-msg hidden mt-1 text-xs font-medium text-red-600">Please provide brief project details.</p>
+          </div>
+
+          <button type="submit"
+            class="w-full py-4 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold text-base shadow-lg transition">
+            Submit Quote Request
+          </button>
+        </form>
+
+        <!-- Interactive Submission Confirmation State -->
+        <div id="quote-confirmation" class="hidden text-center py-8">
+          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+            <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-black text-slate-900">Quote Request Received!</h3>
+          <p id="confirmation-summary" class="mt-2 text-slate-600 max-w-md mx-auto text-sm"></p>
+          <p class="mt-4 text-xs text-slate-400">
+            (Static GitHub Pages demo mode: connect Formspree or Web3Forms to this form's action attribute to receive live emails.)
+          </p>
+          <button id="reset-quote-btn" type="button"
+            class="mt-6 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm transition">
+            Submit Another Enquiry
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <!-- Brand Info -->
+        <div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-amber-500 flex items-center justify-center">
+              <svg class="w-5 h-5 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" />
+              </svg>
+            </div>
+            <span class="text-white font-extrabold text-lg tracking-tight">ROY'S HARBOURBUILT</span>
+          </div>
+          <p class="mt-4 text-sm leading-relaxed">
+            Delivering structural concreting, precision excavation, and architectural formwork across Greater Sydney with full NSW compliance.
+          </p>
+          <div class="mt-4 text-xs space-y-1 text-slate-500">
+            <p>ABN: 12 345 678 901 (Placeholder)</p>
+            <p>NSW Contractor Licence: #345678C (Placeholder)</p>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#services" class="hover:text-amber-400 transition">Concreting, Excavation &amp; Formwork</a></li>
+            <li><a href="#calculator" class="hover:text-amber-400 transition">Instant Estimate Calculator</a></li>
+            <li><a href="#projects" class="hover:text-amber-400 transition">Recent Sydney Projects</a></li>
+            <li><a href="#fleet" class="hover:text-amber-400 transition">Plant &amp; Service Areas</a></li>
+            <li><a href="#quote" class="hover:text-amber-400 transition">Request a Quote</a></li>
+          </ul>
+        </div>
+
+        <!-- Sydney Contact Details -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Sydney Operations</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Unit 4, 88 Bourke Road, Alexandria NSW 2015</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-amber-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>(02) 9012 3456</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-amber-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>quotes@roysharbourbuilt.com.au</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="current-year"></span> Roy's Harbourbuilt Pty Ltd. All rights reserved.</p>
+        <p>Built for Sydney Builders &amp; Homeowners</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col">
+      <!-- Modal Image Header -->
+      <div class="relative h-56 sm:h-64 bg-slate-900 shrink-0">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <button id="modal-close-btn" type="button" aria-label="Close project details"
+          class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <span id="modal-badge" class="absolute bottom-4 left-4 px-3 py-1 rounded-lg bg-amber-500 text-slate-900 font-extrabold text-xs uppercase tracking-wider"></span>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6 sm:p-8 overflow-y-auto">
+        <h3 id="modal-title" class="text-2xl font-black text-slate-900"></h3>
+        <p id="modal-desc" class="mt-2 text-sm text-slate-600 leading-relaxed"></p>
+
+        <div class="mt-6 grid grid-cols-2 gap-4 text-sm">
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <span class="block text-xs font-bold uppercase text-slate-400">Sydney Suburb</span>
+            <span id="modal-suburb" class="font-bold text-slate-900 mt-0.5 block"></span>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <span class="block text-xs font-bold uppercase text-slate-400">Duration</span>
+            <span id="modal-duration" class="font-bold text-slate-900 mt-0.5 block"></span>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 col-span-2">
+            <span class="block text-xs font-bold uppercase text-slate-400">Scope of Works</span>
+            <span id="modal-scope" class="font-bold text-slate-900 mt-0.5 block"></span>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 col-span-2">
+            <span class="block text-xs font-bold uppercase text-slate-400">Equipment Deployed</span>
+            <span id="modal-equipment" class="font-bold text-slate-900 mt-0.5 block"></span>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-end gap-3">
+          <button id="modal-close-secondary" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100 transition">
+            Close
+          </button>
+          <a href="#quote" id="modal-quote-cta" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold text-sm transition">
+            Request Similar Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set current year in footer
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      /* ---------------------------------------------------------
+         1. MOBILE NAVIGATION MENU
+      --------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      const toggleMobileMenu = () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden', !isHidden);
+        iconClose.classList.toggle('hidden', isHidden);
+      };
+
+      mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+        });
+      });
+
+      /* ---------------------------------------------------------
+         2. ANIMATED STAT COUNTERS (IntersectionObserver)
+      --------------------------------------------------------- */
+      const counters = document.querySelectorAll('.stat-counter');
+      let countersAnimated = false;
+
+      const animateCounters = () => {
+        counters.forEach(counter => {
+          const target = parseInt(counter.dataset.target, 10);
+          const suffix = counter.dataset.suffix || '';
+          const duration = 1400;
+          const startTime = performance.now();
+
+          const update = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease-out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.floor(eased * target);
+            counter.textContent = current.toLocaleString('en-AU') + suffix;
+            if (progress < 1) {
+              requestAnimationFrame(update);
+            } else {
+              counter.textContent = target.toLocaleString('en-AU') + suffix;
+            }
+          };
+          requestAnimationFrame(update);
+        });
+      };
+
+      const statsStrip = document.getElementById('stats-strip');
+      if ('IntersectionObserver' in window && statsStrip) {
+        const observer = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting && !countersAnimated) {
+            countersAnimated = true;
+            animateCounters();
+            observer.disconnect();
+          }
+        }, { threshold: 0.25 });
+        observer.observe(statsStrip);
+      } else {
+        animateCounters();
+      }
+
+      /* ---------------------------------------------------------
+         3. INTERACTIVE SERVICES TABBED SHOWCASE
+      --------------------------------------------------------- */
+      const servicesData = {
+        concreting: {
+          title: 'Structural & Architectural Concreting',
+          tagline: 'AS3600 compliant pours from residential driveways to multi-storey commercial suspended slabs.',
+          image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/800x600/1e293b/f59e0b?text=Sydney+Concreting',
+          items: [
+            'Waffle pod & conventional raft house slabs',
+            'Post-tensioned & conventional suspended slabs',
+            'Exposed aggregate, honed & coloured driveways',
+            'Commercial footings, pier caps & industrial warehouse floors',
+            'Laser-screeded high-tolerance slab finishing'
+          ]
+        },
+        excavation: {
+          title: 'Bulk, Detailed & Tight-Access Excavation',
+          tagline: 'Equipped for Sydney sandstone, narrow Eastern Suburbs sites, and large commercial basements.',
+          image: 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/800x600/1e293b/f59e0b?text=Sydney+Excavation',
+          items: [
+            'Bulk basement & site-cut earthworks',
+            'Tight-access mini excavators (down to 1.0m width)',
+            'Sydney sandstone rock breaking, sawing & hammering',
+            'Detailed footing, service trench & pool excavations',
+            'EPA-compliant spoil removal & tipper haulage'
+          ]
+        },
+        formwork: {
+          title: 'Structural & Architectural Formwork',
+          tagline: 'Engineered falsework and Class 2 off-form finishes built for precision and site safety.',
+          image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/800x600/1e293b/f59e0b?text=Sydney+Formwork',
+          items: [
+            'Class 2 architectural off-form concrete walls',
+            'Suspended deck formwork & certified shoring systems',
+            'Structural retaining walls & boundary basements',
+            'Custom concrete stairs, landings & feature columns',
+            'Lift cores, blade walls & cantilevered balconies'
+          ]
+        }
+      };
+
+      const servicePanel = document.getElementById('service-panel');
+      const serviceTabBtns = document.querySelectorAll('.service-tab-btn');
+
+      const renderService = (key) => {
+        const s = servicesData[key];
+        servicePanel.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-5 relative min-h-[240px] bg-slate-900">
+              <img src="${s.image}" alt="${s.title}"
+                onerror="this.onerror=null;this.src='${s.fallback}';"
+                class="w-full h-full object-cover" />
+            </div>
+            <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">${key} Division</span>
+              <h3 class="mt-2 text-2xl sm:text-3xl font-black text-slate-900">${s.title}</h3>
+              <p class="mt-3 text-slate-600 leading-relaxed">${s.tagline}</p>
+              <ul class="mt-6 space-y-3">
+                ${s.items.map(item => `
+                  <li class="flex items-start gap-3 text-sm sm:text-base text-slate-700 font-medium">
+                    <svg class="w-5 h-5 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+              <div class="mt-8 flex flex-wrap gap-3">
+                <a href="#calculator" data-jump-calc="${key}"
+                  class="jump-calc-btn px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold text-sm transition">
+                  Estimate ${key.charAt(0).toUpperCase() + key.slice(1)} Cost
+                </a>
+                <a href="#quote" class="px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold text-sm transition">
+                  Book Site Inspection
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Wire jump-to-calculator button so it pre-selects the service
+        const jumpBtn = servicePanel.querySelector('.jump-calc-btn');
+        if (jumpBtn) {
+          jumpBtn.addEventListener('click', () => {
+            setCalculatorService(key);
+          });
+        }
+      };
+
+      serviceTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.serviceTab;
+          serviceTabBtns.forEach(b => {
+            const active = b.dataset.serviceTab === key;
+            b.className = active
+              ? 'service-tab-btn px-6 py-3 rounded-xl font-bold text-sm sm:text-base transition shadow-sm bg-slate-900 text-amber-400 border-2 border-slate-900'
+              : 'service-tab-btn px-6 py-3 rounded-xl font-bold text-sm sm:text-base transition shadow-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-500';
+          });
+          renderService(key);
+        });
+      });
+
+      renderService('concreting');
+
+      /* ---------------------------------------------------------
+         4. DYNAMIC INSTANT ESTIMATE CALCULATOR
+      --------------------------------------------------------- */
+      const calcConfig = {
+        concreting: {
+          label: 'Concreting',
+          unit: 'm²',
+          min: 15,
+          max: 500,
+          defaultQty: 80,
+          subtypes: [
+            { id: 'std-slab', name: 'Standard House / Garage Slab', low: 115, high: 150, daysPer50: 1.5 },
+            { id: 'exposed-agg', name: 'Exposed Aggregate Driveway', low: 140, high: 185, daysPer50: 1.8 },
+            { id: 'suspended-slab', name: 'Commercial Suspended Slab', low: 210, high: 280, daysPer50: 2.5 }
+          ]
+        },
+        excavation: {
+          label: 'Excavation',
+          unit: 'm³',
+          min: 10,
+          max: 400,
+          defaultQty: 60,
+          subtypes: [
+            { id: 'bulk-dig', name: 'Bulk Excavation & Spoil Removal', low: 95, high: 135, daysPer50: 1.2 },
+            { id: 'tight-access', name: 'Tight-Access Mini Excavator Dig', low: 145, high: 195, daysPer50: 2.0 },
+            { id: 'rock-break', name: 'Sydney Sandstone Rock Breaking', low: 220, high: 310, daysPer50: 2.8 }
+          ]
+        },
+        formwork: {
+          label: 'Formwork',
+          unit: 'm²',
+          min: 15,
+          max: 400,
+          defaultQty: 75,
+          subtypes: [
+            { id: 'retaining-wall', name: 'Structural Retaining Wall Formwork', low: 155, high: 205, daysPer50: 2.0 },
+            { id: 'suspended-deck', name: 'Suspended Deck & Shoring', low: 175, high: 235, daysPer50: 2.2 },
+            { id: 'arch-offform', name: 'Class 2 Architectural Off-Form', low: 215, high: 285, daysPer50: 2.6 }
+          ]
+        }
+      };
+
+      let currentCalcService = 'concreting';
+      const calcServiceBtns = document.querySelectorAll('.calc-service-btn');
+      const calcSubtypeSelect = document.getElementById('calc-subtype');
+      const calcSlider = document.getElementById('calc-quantity-slider');
+      const calcInput = document.getElementById('calc-quantity-input');
+      const calcQtyLabel = document.getElementById('calc-quantity-label');
+      const calcUnitBadge = document.getElementById('calc-unit-badge');
+      const calcMinLabel = document.getElementById('calc-min-label');
+      const calcMaxLabel = document.getElementById('calc-max-label');
+      const calcPriceRange = document.getElementById('calc-price-range');
+      const calcTimeframe = document.getElementById('calc-timeframe');
+      const calcScopeSummary = document.getElementById('calc-scope-summary');
+
+      const updateCalculation = () => {
+        const cfg = calcConfig[currentCalcService];
+        const subtype = cfg.subtypes.find(st => st.id === calcSubtypeSelect.value) || cfg.subtypes[0];
+        let qty = parseFloat(calcInput.value);
+        if (isNaN(qty) || qty < cfg.min) qty = cfg.min;
+        if (qty > cfg.max) qty = cfg.max;
+
+        // Minimum mobilization floor of $2,200 AUD
+        const lowTotal = Math.max(2200, Math.round((qty * subtype.low) / 100) * 100);
+        const highTotal = Math.max(2900, Math.round((qty * subtype.high) / 100) * 100);
+
+        const baseDays = Math.max(2, Math.round((qty / 50) * subtype.daysPer50));
+        const maxDays = baseDays + Math.max(1, Math.round(baseDays * 0.4));
+
+        calcPriceRange.textContent = `$${lowTotal.toLocaleString('en-AU')} – $${highTotal.toLocaleString('en-AU')}`;
+        calcTimeframe.textContent = `${baseDays} – ${maxDays} Days`;
+        calcScopeSummary.textContent = subtype.name;
+      };
+
+      const setCalculatorService = (serviceKey) => {
+        currentCalcService = serviceKey;
+        const cfg = calcConfig[serviceKey];
+
+        calcServiceBtns.forEach(btn => {
+          const active = btn.dataset.calcService === serviceKey;
+          btn.className = active
+            ? 'calc-service-btn py-3 px-2 rounded-xl font-bold text-sm border-2 transition bg-amber-500 text-slate-900 border-amber-500'
+            : 'calc-service-btn py-3 px-2 rounded-xl font-bold text-sm border-2 transition bg-slate-900 text-slate-300 border-slate-700 hover:border-amber-500';
+        });
+
+        calcSubtypeSelect.innerHTML = cfg.subtypes
+          .map(st => `<option value="${st.id}">${st.name}</option>`)
+          .join('');
+
+        calcSlider.min = cfg.min;
+        calcSlider.max = cfg.max;
+        calcSlider.value = cfg.defaultQty;
+        calcInput.min = cfg.min;
+        calcInput.max = cfg.max;
+        calcInput.value = cfg.defaultQty;
+
+        calcQtyLabel.textContent = cfg.unit === 'm³' ? '3. Excavation Volume (m³)' : '3. Project Area (m²)';
+        calcUnitBadge.textContent = cfg.unit;
+        calcMinLabel.textContent = `${cfg.min} ${cfg.unit}`;
+        calcMaxLabel.textContent = `${cfg.max} ${cfg.unit}`;
+
+        updateCalculation();
+      };
+
+      calcServiceBtns.forEach(btn => {
+        btn.addEventListener('click', () => setCalculatorService(btn.dataset.calcService));
+      });
+
+      calcSubtypeSelect.addEventListener('change', updateCalculation);
+      calcSlider.addEventListener('input', () => {
+        calcInput.value = calcSlider.value;
+        updateCalculation();
+      });
+      calcInput.addEventListener('input', () => {
+        const cfg = calcConfig[currentCalcService];
+        const val = Math.min(cfg.max, Math.max(cfg.min, parseFloat(calcInput.value) || cfg.min));
+        calcSlider.value = val;
+        updateCalculation();
+      });
+
+      // Send Estimate to Quote Form button
+      document.getElementById('send-estimate-btn').addEventListener('click', () => {
+        const cfg = calcConfig[currentCalcService];
+        const subtype = cfg.subtypes.find(st => st.id === calcSubtypeSelect.value) || cfg.subtypes[0];
+        const qty = calcInput.value;
+        const priceText = calcPriceRange.textContent;
+        const timeText = calcTimeframe.textContent;
+
+        const serviceSelect = document.getElementById('q-service');
+        const detailsField = document.getElementById('q-details');
+        const prefillNotice = document.getElementById('prefill-notice');
+
+        serviceSelect.value = cfg.label;
+        detailsField.value = `Estimate Calculator Summary:\n• Service: ${cfg.label} – ${subtype.name}\n• Size: ${qty} ${cfg.unit}\n• Indicative Range: ${priceText} AUD (Excl. GST)\n• Est. Timeframe: ${timeText}\n\nAdditional site notes: `;
+
+        // Ensure form is visible if previously submitted
+        document.getElementById('quote-form').classList.remove('hidden');
+        document.getElementById('quote-confirmation').classList.add('hidden');
+        prefillNotice.classList.remove('hidden');
+
+        document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('q-name').focus(), 500);
+      });
+
+      setCalculatorService('concreting');
+
+      /* ---------------------------------------------------------
+         5. FILTERABLE SYDNEY PROJECT GALLERY & DETAIL MODAL
+      --------------------------------------------------------- */
+      const projectsData = [
+        {
+          id: 1,
+          title: 'Bondi Junction Basement Excavation',
+          suburb: 'Bondi Junction, NSW 2022',
+          categories: ['excavation'],
+          badge: 'Excavation',
+          scope: '420m³ bulk sandstone basement dig with detailed pier footings and EPA spoil haulage.',
+          equipment: '14T Excavator with Hydraulic Rock Hammer, 5T Zero-Swing Mini, 12T Bogie Tippers',
+          duration: '12 Working Days',
+          image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/800x600/0f172a/f59e0b?text=Bondi+Junction+Excavation'
+        },
+        {
+          id: 2,
+          title: 'Parramatta Commercial Suspended Slab',
+          suburb: 'Parramatta, NSW 2150',
+          categories: ['concreting', 'formwork'],
+          badge: 'Concreting & Formwork',
+          scope: '680m² post-tensioned commercial level-1 suspended slab, falsework shoring, and pump pour.',
+          equipment: '42m Boom Concrete Pump, Laser Screed, Certified Heavy-Duty Shoring Frames',
+          duration: '18 Working Days',
+          image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/800x600/0f172a/f59e0b?text=Parramatta+Suspended+Slab'
+        },
+        {
+          id: 3,
+          title: 'Mosman Architectural Retaining Wall',
+          suburb: 'Mosman, NSW 2088',
+          categories: ['formwork'],
+          badge: 'Formwork',
+          scope: '48 linear metres of 3.2m-high Class 2 off-form architectural concrete retaining walls & stairs.',
+          equipment: 'Modular Steel-Framed Formwork Panels, 17mm Formply, Immersion Vibrators',
+          duration: '14 Working Days',
+          image: 'https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/800x600/0f172a/f59e0b?text=Mosman+Retaining+Wall'
+        },
+        {
+          id: 4,
+          title: 'Castle Hill Exposed Aggregate Driveway',
+          suburb: 'Castle Hill, NSW 2154',
+          categories: ['concreting'],
+          badge: 'Concreting',
+          scope: '165m² steel-reinforced 150mm residential driveway with Salt & Pepper exposed aggregate finish.',
+          equipment: 'Line Concrete Pump, High-Pressure Acid Wash & Penetrating Sealer System',
+          duration: '4 Working Days',
+          image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/800x600/0f172a/f59e0b?text=Castle+Hill+Driveway'
+        },
+        {
+          id: 5,
+          title: 'Marrickville Industrial Warehouse Slab',
+          suburb: 'Marrickville, NSW 2204',
+          categories: ['concreting'],
+          badge: 'Concreting',
+          scope: '1,150m² heavy-duty 200mm fibre-reinforced warehouse floor slab with burnished helicopter finish.',
+          equipment: 'Laser Screed, Twin Ride-On Power Trowels, Early-Entry Soff-Cut Saws',
+          duration: '9 Working Days',
+          image: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/800x600/0f172a/f59e0b?text=Marrickville+Warehouse+Slab'
+        },
+        {
+          id: 6,
+          title: 'Cronulla Tight-Access Pool Dig',
+          suburb: 'Cronulla, NSW 2230',
+          categories: ['excavation'],
+          badge: 'Excavation',
+          scope: '85m³ backyard inground pool excavation through 1.1m side passage with zero-damage protection.',
+          equipment: '1.7T Retractable-Track Mini Excavator, Tracked Dumper, 6T Narrow Tipper',
+          duration: '3 Working Days',
+          image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/800x600/0f172a/f59e0b?text=Cronulla+Pool+Dig'
+        }
+      ];
+
+      const projectsGrid = document.getElementById('projects-grid');
+      const filterBtns = document.querySelectorAll('.project-filter-btn');
+
+      const renderProjects = (filter) => {
+        const filtered = filter === 'all'
+          ? projectsData
+          : projectsData.filter(p => p.categories.includes(filter));
+
+        projectsGrid.innerHTML = filtered.map(p => `
+          <article data-project-id="${p.id}"
+            class="project-card group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-slate-200 transition cursor-pointer flex flex-col">
+            <div class="relative h-52 bg-slate-900 overflow-hidden">
+              <img src="${p.image}" alt="${p.title}"
+                onerror="this.onerror=null;this.src='${p.fallback}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-slate-900/90 text-amber-400 text-xs font-bold uppercase tracking-wider">
+                ${p.badge}
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="text-xs font-semibold text-amber-600 uppercase tracking-wider">${p.suburb}</div>
+              <h3 class="mt-1 text-lg font-extrabold text-slate-900 group-hover:text-amber-600 transition">${p.title}</h3>
+              <p class="mt-2 text-sm text-slate-600 line-clamp-2 flex-1">${p.scope}</p>
+              <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-800">
+                <span>Duration: ${p.duration}</span>
+                <span class="text-amber-600 group-hover:translate-x-1 transition">View Specs &rarr;</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.project-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const id = parseInt(card.dataset.projectId, 10);
+            const proj = projectsData.find(item => item.id === id);
+            if (proj) openProjectModal(proj);
+          });
+        });
+      };
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach(b => {
+            const active = b.dataset.filter === filter;
+            b.className = active
+              ? 'project-filter-btn px-4 py-2 rounded-lg text-sm font-bold transition bg-slate-900 text-amber-400'
+              : 'project-filter-btn px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-700 border border-slate-200 hover:border-amber-500';
+          });
+          renderProjects(filter);
+        });
+      });
+
+      // Modal logic
+      const modal = document.getElementById('project-modal');
+      const openProjectModal = (proj) => {
+        const imgEl = document.getElementById('modal-img');
+        imgEl.src = proj.image;
+        imgEl.alt = proj.title;
+        imgEl.onerror = function () { this.onerror = null; this.src = proj.fallback; };
+
+        document.getElementById('modal-badge').textContent = proj.badge;
+        document.getElementById('modal-title').textContent = proj.title;
+        document.getElementById('modal-desc').textContent = `Completed by Roy's Harbourbuilt in ${proj.suburb} to full NSW engineering and safety standards.`;
+        document.getElementById('modal-suburb').textContent = proj.suburb;
+        document.getElementById('modal-duration').textContent = proj.duration;
+        document.getElementById('modal-scope').textContent = proj.scope;
+        document.getElementById('modal-equipment').textContent = proj.equipment;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeProjectModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeProjectModal);
+      document.getElementById('modal-close-secondary').addEventListener('click', closeProjectModal);
+      document.getElementById('modal-quote-cta').addEventListener('click', closeProjectModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeProjectModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeProjectModal();
+        }
+      });
+
+      renderProjects('all');
+
+      /* ---------------------------------------------------------
+         6. QUOTE REQUEST FORM VALIDATION & SUBMISSION
+      --------------------------------------------------------- */
+      const quoteForm = document.getElementById('quote-form');
+      const quoteConfirmation = document.getElementById('quote-confirmation');
+      const confirmationSummary = document.getElementById('confirmation-summary');
+      const resetQuoteBtn = document.getElementById('reset-quote-btn');
+      const prefillNotice = document.getElementById('prefill-notice');
+
+      const validateField = (input) => {
+        const value = input.value.trim();
+        let isValid = value.length > 0;
+
+        if (isValid && input.type === 'email') {
+          isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        }
+        if (isValid && input.type === 'tel') {
+          const digits = value.replace(/\D/g, '');
+          isValid = digits.length >= 8;
+        }
+
+        const errorEl = input.parentElement.querySelector('.error-msg');
+        if (errorEl) {
+          errorEl.classList.toggle('hidden', isValid);
+        }
+        input.classList.toggle('border-red-500', !isValid);
+        input.classList.toggle('border-slate-300', isValid);
+
+        return isValid;
+      };
+
+      const formInputs = quoteForm.querySelectorAll('input[required], select[required], textarea[required]');
+      formInputs.forEach(input => {
+        input.addEventListener('blur', () => validateField(input));
+        input.addEventListener('input', () => {
+          if (input.classList.contains('border-red-500')) {
+            validateField(input);
+          }
+        });
+      });
+
+      quoteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let allValid = true;
+        formInputs.forEach(input => {
+          if (!validateField(input)) allValid = false;
+        });
+
+        if (!allValid) return;
+
+        const name = document.getElementById('q-name').value.trim();
+        const service = document.getElementById('q-service').value;
+        const suburb = document.getElementById('q-suburb').value.trim();
+
+        confirmationSummary.textContent = `Thanks ${name}! Our Sydney estimating team has received your ${service} enquiry for ${suburb} and will be in touch within 24 hours.`;
+        quoteForm.classList.add('hidden');
+        prefillNotice.classList.add('hidden');
+        quoteConfirmation.classList.remove('hidden');
+      });
+
+      resetQuoteBtn.addEventListener('click', () => {
+        quoteForm.reset();
+        formInputs.forEach(input => {
+          input.classList.remove('border-red-500');
+          input.classList.add('border-slate-300');
+          const errorEl = input.parentElement.querySelector('.error-msg');
+          if (errorEl) errorEl.classList.add('hidden');
+        });
+        quoteConfirmation.classList.add('hidden');
+        quoteForm.classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
