@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roy's Harbourbuilt | Sydney Concreting, Excavation &amp; Formwork Specialists</title>
-  <meta name="description" content="Roy's Harbourbuilt — Sydney's trusted concreting, excavation, and structural formwork specialists. Commercial and residential civil works across Greater Sydney." />
+  <title>Roy's Harbourbuilt | Sydney Concreting, Excavation, Formwork &amp; Steel Fixing</title>
+  <meta name="description" content="Roy's Harbourbuilt — If you can dream it, we can build it. Top quality residential and commercial concreting, excavation, formwork, and steel fixing across Sydney, NSW." />
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,6 +13,8 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js CDN for Interactive 3D Hero Scene -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -74,6 +76,34 @@
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
+
+    /* 3D Futuristic Icy-Blue Hero Canvas & Glowing Chrome Typography */
+    #hero-3d-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+    }
+
+    .hero-glow-title {
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 45%, #7dd3fc 85%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.75)) drop-shadow(0 4px 12px rgba(2, 8, 23, 0.95));
+      letter-spacing: -0.02em;
+    }
+
+    .hero-glow-subtitle {
+      text-shadow: 0 2px 14px rgba(2, 8, 23, 0.95);
+    }
+
+    .hero-radial-vignette {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.16) 0%, rgba(2, 8, 23, 0.25) 48%, rgba(2, 8, 23, 0.88) 100%);
+    }
   </style>
 </head>
 <body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-amber-500 selection:text-slate-900">
@@ -130,91 +160,163 @@
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
-  <section id="top" class="relative blueprint-grid text-white overflow-hidden">
-    <!-- Subtle Background Image Overlay -->
-    <div class="absolute inset-0 opacity-20 pointer-events-none">
-      <img
-        src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80"
-        alt="Sydney commercial construction site"
-        class="w-full h-full object-cover"
-        onerror="this.style.display='none'"
-      />
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-900/60"></div>
-    </div>
+  <!-- ==================== 3D INTERACTIVE HERO SECTION ==================== -->
+  <section id="top" class="relative min-h-[92vh] bg-[#020817] text-white overflow-hidden flex flex-col justify-between">
+    <!-- Three.js 3D WebGL Canvas -->
+    <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-      <div class="max-w-3xl">
+    <!-- Subtle Atmospheric Vignette Overlay for Text Legibility -->
+    <div class="absolute inset-0 hero-radial-vignette pointer-events-none z-[1]"></div>
+
+    <!-- Foreground Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-12 flex-1 flex flex-col justify-between">
+      <!-- Centered 3D Slogan & Headline -->
+      <div id="hero-parallax-content" class="max-w-4xl mx-auto text-center my-auto transition-transform duration-75 ease-out">
         <!-- Location Eyebrow -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-wider mb-6">
-          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-          Servicing Greater Sydney &amp; NSW
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/40 backdrop-blur-md text-sky-200 text-xs font-bold uppercase tracking-widest mb-6 shadow-lg shadow-sky-500/10">
+          <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+          Roy&rsquo;s Harbourbuilt &bull; Sydney &amp; NSW
         </div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white">
-          Sydney's Trusted <span class="text-amber-500">Concreting, Excavation</span> &amp; Formwork Specialists
+        <!-- Iconic Glowing 3D-Style Title matching the Reference Visual -->
+        <h1 class="hero-glow-title text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight">
+          If You Can Dream It<br />
+          We Can Build It
         </h1>
 
-        <p class="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
-          Precision civil earthworks, architectural formwork, and structural concrete slabs delivered on schedule and to Australian Standards for residential and commercial builders.
+        <p class="hero-glow-subtitle mt-6 text-base sm:text-xl text-sky-100/90 leading-relaxed max-w-2xl mx-auto font-medium">
+          Top quality residential &amp; commercial <span class="text-amber-400 font-bold">Concreting, Excavation, Formwork &amp; Steel Fixing</span> across Greater Sydney — engineered with precision and built to last.
         </p>
 
         <!-- Primary CTAs -->
-        <div class="mt-8 flex flex-col sm:flex-row gap-4">
-          <a href="#calculator" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold text-base shadow-lg shadow-amber-500/20 transition">
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#calculator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-base shadow-xl shadow-amber-500/25 transition">
             Calculate Instant Estimate
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           </a>
-          <a href="#quote" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-base transition">
+          <a href="#quote" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-sky-950/70 hover:bg-sky-900/80 backdrop-blur-md border border-sky-400/40 text-white font-bold text-base shadow-lg transition">
             Request Site Inspection
           </a>
         </div>
 
         <!-- Trust Badges -->
-        <div class="mt-10 flex flex-wrap gap-3 sm:gap-4 text-xs sm:text-sm font-semibold text-slate-200">
-          <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700/80 px-3.5 py-2 rounded-lg">
-            <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-semibold text-sky-100">
+          <div class="flex items-center gap-2 bg-slate-950/65 backdrop-blur-md border border-sky-400/25 px-3.5 py-2 rounded-lg">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             NSW Fair Trading Licensed
           </div>
-          <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700/80 px-3.5 py-2 rounded-lg">
-            <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <div class="flex items-center gap-2 bg-slate-950/65 backdrop-blur-md border border-sky-400/25 px-3.5 py-2 rounded-lg">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
             $20M Public Liability
           </div>
-          <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700/80 px-3.5 py-2 rounded-lg">
-            <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <div class="flex items-center gap-2 bg-slate-950/65 backdrop-blur-md border border-sky-400/25 px-3.5 py-2 rounded-lg">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
             Commercial &amp; Residential
           </div>
         </div>
+
+        <!-- Subtle Scroll Hint -->
+        <div class="mt-8 inline-flex flex-col items-center text-sky-300/80 text-xs font-semibold tracking-widest uppercase">
+          <span>Scroll to Fly Through</span>
+          <svg class="w-4 h-4 mt-1 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
       </div>
 
       <!-- Animated Stat Counters -->
-      <div id="stats-strip" class="mt-14 pt-10 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-6">
-          <div class="text-3xl sm:text-4xl font-black text-amber-500">
+      <div id="stats-strip" class="mt-10 pt-8 border-t border-sky-500/20 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+        <div class="bg-slate-950/65 backdrop-blur-md border border-sky-400/20 rounded-2xl p-5 text-center sm:text-left">
+          <div class="text-3xl sm:text-4xl font-black text-sky-300">
             <span class="stat-counter" data-target="850" data-suffix="+">0</span>
           </div>
           <p class="mt-1 text-sm font-medium text-slate-300">Sydney Projects Completed</p>
         </div>
-        <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-6">
-          <div class="text-3xl sm:text-4xl font-black text-amber-500">
+        <div class="bg-slate-950/65 backdrop-blur-md border border-sky-400/20 rounded-2xl p-5 text-center sm:text-left">
+          <div class="text-3xl sm:text-4xl font-black text-sky-300">
             <span class="stat-counter" data-target="45000" data-suffix="+">0</span>
-            <span class="text-xl font-bold text-amber-400">m&sup3;</span>
+            <span class="text-xl font-bold text-sky-400">m&sup3;</span>
           </div>
           <p class="mt-1 text-sm font-medium text-slate-300">Structural Concrete Poured</p>
         </div>
-        <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-6">
-          <div class="text-3xl sm:text-4xl font-black text-amber-500">
+        <div class="bg-slate-950/65 backdrop-blur-md border border-sky-400/20 rounded-2xl p-5 text-center sm:text-left">
+          <div class="text-3xl sm:text-4xl font-black text-sky-300">
             <span class="stat-counter" data-target="15" data-suffix="+">0</span>
           </div>
           <p class="mt-1 text-sm font-medium text-slate-300">Years Industry Experience</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WHY CHOOSE US (VALUE PROPOSITION CARDS) ==================== -->
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Why Choose Roy&rsquo;s Harbourbuilt</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-black text-slate-900">Solid Foundations Built to Last</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-slate-50 rounded-2xl p-7 text-center border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center mb-5">
+            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+            </svg>
+          </div>
+          <h3 class="text-base font-black text-slate-900 uppercase tracking-tight">Qualified &amp; Friendly Services</h3>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            From start to finish, the process for you is easy and stress-free. We will build solid foundations together.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-slate-50 rounded-2xl p-7 text-center border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center mb-5">
+            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-black text-slate-900 uppercase tracking-tight">Skilled Team</h3>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Our skilled team combines craftsmanship with innovation to create concrete structures that stand the test of time.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-slate-50 rounded-2xl p-7 text-center border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center mb-5">
+            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+            </svg>
+          </div>
+          <h3 class="text-base font-black text-slate-900 uppercase tracking-tight">Affordable Concrete Services</h3>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Whether it&rsquo;s a driveway, a crossover, a footpath, or your backyard, get the right quote for the project.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-slate-50 rounded-2xl p-7 text-center border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center mb-5">
+            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-black text-slate-900 uppercase tracking-tight">5-Star Professional Finish</h3>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Every pour, excavation, and formwork assembly is delivered to strict Australian Standards with zero shortcuts.
+          </p>
         </div>
       </div>
     </div>
@@ -226,7 +328,7 @@
       <div class="text-center max-w-2xl mx-auto">
         <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Core Capabilities</span>
         <h2 class="mt-2 text-3xl sm:text-4xl font-black text-slate-900">End-to-End Civil &amp; Structural Trades</h2>
-        <p class="mt-3 text-slate-600">Select a division below to explore our Sydney concreting, excavation, and formwork capabilities.</p>
+        <p class="mt-3 text-slate-600">Select a division below to explore our Sydney concreting, excavation, formwork, and steel fixing capabilities.</p>
       </div>
 
       <!-- Service Tabs -->
@@ -243,12 +345,141 @@
           class="service-tab-btn px-6 py-3 rounded-xl font-bold text-sm sm:text-base transition shadow-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-500">
           Formwork
         </button>
+        <button type="button" data-service-tab="steelfixing"
+          class="service-tab-btn px-6 py-3 rounded-xl font-bold text-sm sm:text-base transition shadow-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-500">
+          Steel Fixing
+        </button>
       </div>
 
       <!-- Dynamic Service Panel Container -->
       <div id="service-panel" class="mt-8 bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
         <!-- Populated dynamically via JS for crisp interactivity -->
       </div>
+
+      <!-- Featured Service Highlight Cards -->
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden flex flex-col">
+          <div class="h-56 bg-slate-900 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1000&q=80"
+              alt="Residential and commercial concreting in Sydney"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x500/1e293b/f59e0b?text=Residential+%26+Commercial+Concreting';"
+              class="w-full h-full object-cover" />
+          </div>
+          <div class="p-7 text-center flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-black text-slate-900 uppercase tracking-tight">Residential &amp; Commercial Concreting</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Are you a homeowner or a commercial property owner wanting to enhance your building appeal through concreting? Look no further, you&rsquo;re in the right spot. Call Roy&rsquo;s Harbourbuilt today for your concrete projects.
+              </p>
+            </div>
+            <div class="mt-6">
+              <a href="#quote" class="inline-block px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-sm transition">
+                Get a Concrete Quote
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden flex flex-col">
+          <div class="h-56 bg-slate-900 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80"
+              alt="Formwork and concreting team"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x500/1e293b/f59e0b?text=Formwork+%26+Concreting';"
+              class="w-full h-full object-cover" />
+          </div>
+          <div class="p-7 text-center flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-black text-slate-900 uppercase tracking-tight">Formwork &amp; Concreting</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Every project gets great, solid results from our skilled formwork planners and assemblers. Formwork plays a critical role in the concrete construction process, affecting the quality, strength, and appearance of the finished structure.
+              </p>
+            </div>
+            <div class="mt-6">
+              <a href="#quote" class="inline-block px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-sm transition">
+                Discuss Your Formwork
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete Concrete Services Checklist -->
+      <div class="mt-12 bg-white rounded-2xl shadow-lg border border-slate-200 p-7 sm:p-10">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Full Scope of Works</span>
+          <h3 class="mt-2 text-2xl sm:text-3xl font-black text-slate-900">Everything We Build in Concrete</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <!-- Column 1: Outdoor & Decorative Concreting -->
+          <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-lg font-black text-slate-900">Outdoor &amp; Decorative Concrete</h4>
+                <p class="text-xs text-slate-500 font-medium">Driveways, Pool Surrounds &amp; Architectural Finishes</p>
+              </div>
+            </div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold text-slate-700">
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Concrete Driveways</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Concrete Landscaping</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Concrete Garage Floors</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Concrete Patios</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Concrete Pavers</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Concrete Around Pools</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Entrance Ways</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Exposed Aggregate Concreting</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Coloured Concrete</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Footpaths</li>
+            </ul>
+          </div>
+
+          <!-- Column 2: Residential & Commercial Structural -->
+          <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-lg font-black text-slate-900">Residential &amp; Commercial Works</h4>
+                <p class="text-xs text-slate-500 font-medium">Structural Footings, Car Parks &amp; Extensions</p>
+              </div>
+            </div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold text-slate-700">
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Home Concrete Contractors</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Commercial Concrete Professionals</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Residential Concrete Services</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Concrete Footing</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Concrete Car Park Building</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>General Paving</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Ramps</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Crossovers</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>Concrete Extensions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLOGAN VISION BANNER ==================== -->
+  <section class="relative bg-slate-950 py-14 border-y border-slate-800 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-amber-500/10 via-transparent to-sky-500/10 pointer-events-none"></div>
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Roy&rsquo;s Harbourbuilt Vision</p>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-black tracking-tight text-white">
+        If You Can Dream It, <span class="text-amber-500">We Can Build It.</span>
+      </h2>
+      <p class="mt-3 text-slate-300 max-w-2xl mx-auto text-sm sm:text-base">
+        From architectural backyard transformations and exposed aggregate driveways to complex commercial formwork, steel fixing, and bulk excavation across Sydney.
+      </p>
     </div>
   </section>
 
@@ -544,10 +775,11 @@
             <select id="q-service" name="service" required
               class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
               <option value="">Select a primary trade...</option>
-              <option value="Concreting">Concreting (Slabs, Driveways, Footings)</option>
+              <option value="Concreting">Concreting (Driveways, Slabs, Patios, Pool Surrounds, Footings)</option>
               <option value="Excavation">Excavation (Bulk, Tight-Access, Rock Breaking)</option>
               <option value="Formwork">Formwork (Retaining Walls, Suspended Decks, Stairs)</option>
-              <option value="Full Civil Package">Full Civil Package (Excavation + Formwork + Concrete)</option>
+              <option value="Steel Fixing">Steel Fixing (Reinforcement Mesh, Footing Cages &amp; Slabs)</option>
+              <option value="Full Civil Package">Full Civil Package (Excavation + Formwork + Steel + Concrete)</option>
             </select>
             <p class="error-msg hidden mt-1 text-xs font-medium text-red-600">Please select a service.</p>
           </div>
@@ -810,7 +1042,7 @@
         },
         formwork: {
           title: 'Structural & Architectural Formwork',
-          tagline: 'Engineered falsework and Class 2 off-form finishes built for precision and site safety.',
+          tagline: 'Every project gets great, solid results from our skilled formwork planners and assemblers.',
           image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80',
           fallback: 'https://placehold.co/800x600/1e293b/f59e0b?text=Sydney+Formwork',
           items: [
@@ -819,6 +1051,19 @@
             'Structural retaining walls & boundary basements',
             'Custom concrete stairs, landings & feature columns',
             'Lift cores, blade walls & cantilevered balconies'
+          ]
+        },
+        steelfixing: {
+          title: 'Precision Steel Fixing & Reinforcement',
+          tagline: 'AS/NZS 4671 compliant reinforcement placement engineered for maximum structural strength and longevity.',
+          image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/800x600/1e293b/f59e0b?text=Sydney+Steel+Fixing',
+          items: [
+            'Residential & commercial slab reinforcement mesh & bar',
+            'Custom footing cages, starter bars & structural piers',
+            'Retaining wall & suspended deck steel reinforcement',
+            'Driveway, crossover & ramp steel tying to engineering specs',
+            'Seamless coordination with our formwork & concreting crews'
           ]
         }
       };
@@ -850,9 +1095,9 @@
                 `).join('')}
               </ul>
               <div class="mt-8 flex flex-wrap gap-3">
-                <a href="#calculator" data-jump-calc="${key}"
+                <a href="${key === 'steelfixing' ? '#quote' : '#calculator'}" data-jump-calc="${key}"
                   class="jump-calc-btn px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold text-sm transition">
-                  Estimate ${key.charAt(0).toUpperCase() + key.slice(1)} Cost
+                  ${key === 'steelfixing' ? 'Request Steel Fixing Quote' : 'Estimate ' + key.charAt(0).toUpperCase() + key.slice(1) + ' Cost'}
                 </a>
                 <a href="#quote" class="px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold text-sm transition">
                   Book Site Inspection
@@ -866,7 +1111,11 @@
         const jumpBtn = servicePanel.querySelector('.jump-calc-btn');
         if (jumpBtn) {
           jumpBtn.addEventListener('click', () => {
-            setCalculatorService(key);
+            if (key === 'steelfixing') {
+              document.getElementById('q-service').value = 'Steel Fixing';
+            } else {
+              setCalculatorService(key);
+            }
           });
         }
       };
@@ -1277,6 +1526,413 @@
         quoteConfirmation.classList.add('hidden');
         quoteForm.classList.remove('hidden');
       });
+    });
+
+    /* ---------------------------------------------------------
+       7. THREE.JS 3D FUTURISTIC CRYSTAL CITY HERO SCENE
+          (Moves dynamically with scroll & mouse/touch parallax)
+    --------------------------------------------------------- */
+    window.addEventListener('load', () => {
+      const canvas = document.getElementById('hero-3d-canvas');
+      const heroSection = document.getElementById('top');
+      const parallaxContent = document.getElementById('hero-parallax-content');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      try {
+        // Scene, Camera & Renderer Setup
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x020817);
+        scene.fog = new THREE.FogExp2(0x030e24, 0.022);
+
+        const camera = new THREE.PerspectiveCamera(
+          52,
+          heroSection.clientWidth / heroSection.clientHeight,
+          0.1,
+          200
+        );
+        camera.position.set(0, 4.2, 24);
+
+        const renderer = new THREE.WebGLRenderer({
+          canvas: canvas,
+          antialias: true,
+          powerPreference: 'high-performance'
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(heroSection.clientWidth, heroSection.clientHeight, false);
+
+        // Lighting: Dramatic overhead icy-blue glow + rim highlights
+        const ambientLight = new THREE.AmbientLight(0x38bdf8, 0.55);
+        scene.add(ambientLight);
+
+        const topGlowLight = new THREE.PointLight(0xe0f2fe, 2.8, 95);
+        topGlowLight.position.set(0, 22, -14);
+        scene.add(topGlowLight);
+
+        const leftCrystalLight = new THREE.PointLight(0x0ea5e9, 2.2, 45);
+        leftCrystalLight.position.set(-14, 6, 12);
+        scene.add(leftCrystalLight);
+
+        const rightCrystalLight = new THREE.PointLight(0x38bdf8, 2.2, 45);
+        rightCrystalLight.position.set(14, 6, 12);
+        scene.add(rightCrystalLight);
+
+        // --- A. Reflective Ice Floor & Glowing City Boulevard ---
+        const floorGeo = new THREE.PlaneGeometry(140, 140, 32, 32);
+        const floorMat = new THREE.MeshPhongMaterial({
+          color: 0x04122b,
+          specular: 0x7dd3fc,
+          shininess: 95,
+          transparent: true,
+          opacity: 0.95
+        });
+        const floor = new THREE.Mesh(floorGeo, floorMat);
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = 0;
+        scene.add(floor);
+
+        // Subtle glowing cyan grid on floor
+        const gridHelper = new THREE.GridHelper(110, 44, 0x38bdf8, 0x0c2d57);
+        gridHelper.position.y = 0.02;
+        gridHelper.material.opacity = 0.35;
+        gridHelper.material.transparent = true;
+        scene.add(gridHelper);
+
+        // Glowing Highway Light-Streaks leading into the skyline
+        const roadGroup = new THREE.Group();
+        const createRoadTrail = (xOffset, width, colorHex, opacity) => {
+          const curvePoints = [
+            new THREE.Vector3(xOffset * 2.2, 0.06, 28),
+            new THREE.Vector3(xOffset * 1.3, 0.06, 14),
+            new THREE.Vector3(xOffset * 0.7, 0.06, 2),
+            new THREE.Vector3(xOffset * 0.35, 0.06, -18)
+          ];
+          const curve = new THREE.CatmullRomCurve3(curvePoints);
+          const tubeGeo = new THREE.TubeGeometry(curve, 36, width, 6, false);
+          const tubeMat = new THREE.MeshBasicMaterial({
+            color: colorHex,
+            transparent: true,
+            opacity: opacity
+          });
+          return new THREE.Mesh(tubeGeo, tubeMat);
+        };
+        roadGroup.add(createRoadTrail(0, 0.08, 0xe0f2fe, 0.85));
+        roadGroup.add(createRoadTrail(-1.6, 0.055, 0x38bdf8, 0.75));
+        roadGroup.add(createRoadTrail(1.6, 0.055, 0x38bdf8, 0.75));
+        roadGroup.add(createRoadTrail(-3.4, 0.035, 0x0284c7, 0.55));
+        roadGroup.add(createRoadTrail(3.4, 0.035, 0x0284c7, 0.55));
+        scene.add(roadGroup);
+
+        // --- B. Foreground Left & Right Faceted Crystal Formations ---
+        const crystalGroup = new THREE.Group();
+        const crystalMat = new THREE.MeshPhongMaterial({
+          color: 0x1e40af,
+          emissive: 0x07244a,
+          specular: 0xe0f2fe,
+          shininess: 140,
+          transparent: true,
+          opacity: 0.82,
+          flatShading: true
+        });
+        const crystalEdgeMat = new THREE.LineBasicMaterial({
+          color: 0xbae6fd,
+          transparent: true,
+          opacity: 0.75
+        });
+
+        const addCrystalSpire = (x, z, radius, height, tiltX, tiltZ) => {
+          const spire = new THREE.Group();
+          const bodyH = height * 0.72;
+          const tipH = height * 0.28;
+
+          const bodyGeo = new THREE.CylinderGeometry(radius * 0.82, radius, bodyH, 6);
+          const bodyMesh = new THREE.Mesh(bodyGeo, crystalMat);
+          bodyMesh.position.y = bodyH / 2;
+
+          const tipGeo = new THREE.ConeGeometry(radius * 0.82, tipH, 6);
+          const tipMesh = new THREE.Mesh(tipGeo, crystalMat);
+          tipMesh.position.y = bodyH + tipH / 2;
+
+          const bodyEdges = new THREE.LineSegments(new THREE.EdgesGeometry(bodyGeo), crystalEdgeMat);
+          bodyEdges.position.copy(bodyMesh.position);
+          const tipEdges = new THREE.LineSegments(new THREE.EdgesGeometry(tipGeo), crystalEdgeMat);
+          tipEdges.position.copy(tipMesh.position);
+
+          spire.add(bodyMesh, tipMesh, bodyEdges, tipEdges);
+          spire.position.set(x, 0, z);
+          spire.rotation.set(tiltX, Math.random() * Math.PI, tiltZ);
+          crystalGroup.add(spire);
+        };
+
+        // Left foreground crystal cluster
+        addCrystalSpire(-11.5, 11.5, 1.3, 6.2, 0.12, -0.22);
+        addCrystalSpire(-9.2, 13.5, 0.9, 4.3, 0.08, -0.35);
+        addCrystalSpire(-13.8, 9.0, 1.5, 7.2, -0.05, -0.15);
+        addCrystalSpire(-7.5, 14.8, 0.65, 2.8, 0.15, -0.42);
+        addCrystalSpire(-12.5, 15.2, 1.1, 4.8, 0.2, -0.18);
+
+        // Right foreground crystal cluster
+        addCrystalSpire(11.5, 11.5, 1.35, 6.4, 0.1, 0.24);
+        addCrystalSpire(9.0, 13.8, 0.95, 4.5, 0.06, 0.34);
+        addCrystalSpire(14.0, 8.8, 1.5, 7.0, -0.08, 0.16);
+        addCrystalSpire(7.4, 15.0, 0.65, 2.9, 0.14, 0.4);
+        addCrystalSpire(12.6, 15.0, 1.05, 4.6, 0.18, 0.2);
+
+        scene.add(crystalGroup);
+
+        // --- C. Central City Skyline + Tall Holographic Wireframe Skyscrapers ---
+        const cityGroup = new THREE.Group();
+        const darkBuildingMat = new THREE.MeshPhongMaterial({
+          color: 0x06152d,
+          emissive: 0x031129,
+          specular: 0x38bdf8,
+          shininess: 80
+        });
+        const buildingEdgeMat = new THREE.LineBasicMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.45
+        });
+
+        // Low-to-mid downtown skyline silhouettes in center
+        const downtownSpecs = [
+          [-6.2, -8, 1.6, 4.2, 1.6], [-4.4, -7.2, 1.4, 5.8, 1.4],
+          [-2.8, -6.5, 1.5, 4.8, 1.5], [-1.2, -7.8, 1.6, 6.4, 1.6],
+          [0.4, -6.8, 1.4, 5.0, 1.4], [2.1, -7.5, 1.7, 6.1, 1.5],
+          [3.9, -6.9, 1.5, 4.6, 1.5], [5.7, -8.0, 1.6, 5.2, 1.6],
+          [-3.6, -9.8, 1.8, 7.2, 1.8], [3.2, -9.6, 1.8, 7.0, 1.8]
+        ];
+        downtownSpecs.forEach(([x, z, w, h, d]) => {
+          const geo = new THREE.BoxGeometry(w, h, d);
+          const mesh = new THREE.Mesh(geo, darkBuildingMat);
+          mesh.position.set(x, h / 2, z);
+          const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), buildingEdgeMat);
+          edges.position.copy(mesh.position);
+          cityGroup.add(mesh, edges);
+        });
+
+        // Towering Futuristic Holographic Wireframe Skyscrapers behind the city
+        const holoFillMat = new THREE.MeshPhongMaterial({
+          color: 0x0ea5e9,
+          emissive: 0x0369a1,
+          transparent: true,
+          opacity: 0.22,
+          side: THREE.DoubleSide
+        });
+        const holoWireMat = new THREE.LineBasicMaterial({
+          color: 0x7dd3fc,
+          transparent: true,
+          opacity: 0.8
+        });
+
+        const addHoloTower = (x, z, w, h, d, hasSpire) => {
+          const tower = new THREE.Group();
+          const baseGeo = new THREE.BoxGeometry(w, h, d, 1, 5, 1);
+          const baseMesh = new THREE.Mesh(baseGeo, holoFillMat);
+          baseMesh.position.y = h / 2;
+          const baseWire = new THREE.LineSegments(new THREE.EdgesGeometry(baseGeo), holoWireMat);
+          baseWire.position.y = h / 2;
+          tower.add(baseMesh, baseWire);
+
+          if (hasSpire) {
+            const roofGeo = new THREE.ConeGeometry(w * 0.72, h * 0.22, 4);
+            const roofMesh = new THREE.Mesh(roofGeo, holoFillMat);
+            roofMesh.position.y = h + (h * 0.11);
+            roofMesh.rotation.y = Math.PI / 4;
+            const roofWire = new THREE.LineSegments(new THREE.EdgesGeometry(roofGeo), holoWireMat);
+            roofWire.position.copy(roofMesh.position);
+            roofWire.rotation.copy(roofMesh.rotation);
+
+            // Tall needle antenna
+            const needleGeo = new THREE.CylinderGeometry(0.03, 0.06, 4.5, 6);
+            const needleMesh = new THREE.Mesh(needleGeo, new THREE.MeshBasicMaterial({ color: 0xe0f2fe }));
+            needleMesh.position.y = h + h * 0.22 + 2.2;
+
+            tower.add(roofMesh, roofWire, needleMesh);
+          }
+
+          tower.position.set(x, 0, z);
+          cityGroup.add(tower);
+        };
+
+        addHoloTower(-7.8, -14, 2.8, 16.5, 2.8, true);
+        addHoloTower(6.8, -13.5, 2.7, 17.5, 2.7, true);
+        addHoloTower(-1.0, -16, 3.2, 15.0, 3.0, false);
+        addHoloTower(2.5, -18, 2.6, 13.5, 2.6, true);
+        addHoloTower(-13.0, -16, 2.5, 12.0, 2.5, false);
+        addHoloTower(12.8, -16, 2.5, 12.5, 2.5, false);
+
+        scene.add(cityGroup);
+
+        // --- D. Floating Holographic Blueprint / Spec Screens (Procedural Canvas Texture) ---
+        const createHoloScreenTexture = (seed) => {
+          const c = document.createElement('canvas');
+          c.width = 320;
+          c.height = 200;
+          const ctx = c.getContext('2d');
+
+          // Translucent dark-cyan backdrop
+          ctx.fillStyle = 'rgba(7, 29, 64, 0.78)';
+          ctx.fillRect(0, 0, c.width, c.height);
+
+          // Outer glowing frame
+          ctx.strokeStyle = '#7dd3fc';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
+
+          // Top window bar
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.fillRect(6, 6, c.width - 12, 24);
+
+          // Window dots
+          ctx.fillStyle = '#e0f2fe';
+          for (let i = 0; i < 3; i++) {
+            ctx.beginPath();
+            ctx.arc(20 + i * 14, 18, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Procedural CAD / engineering spec lines
+          for (let row = 0; row < 10; row++) {
+            const y = 44 + row * 14;
+            const indent = ((row * 17 + seed * 13) % 3) * 16;
+            const lineLen = 65 + ((row * 37 + seed * 29) % 165);
+            ctx.fillStyle = row % 3 === 0 ? 'rgba(224, 242, 254, 0.85)' : 'rgba(56, 189, 248, 0.65)';
+            ctx.fillRect(18 + indent, y, Math.min(lineLen, c.width - 36 - indent), 5);
+          }
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.needsUpdate = true;
+          return tex;
+        };
+
+        const screenGroup = new THREE.Group();
+        const screenConfigs = [
+          { x: -13.5, y: 11.2, z: -2.0, ry: 0.55, w: 6.2, h: 3.9 },
+          { x: -7.2,  y: 12.8, z: -8.5, ry: 0.25, w: 5.8, h: 3.6 },
+          { x: 0.0,   y: 14.0, z: -11.5, ry: 0.0, w: 6.4, h: 4.0 },
+          { x: 7.4,   y: 12.6, z: -8.2, ry: -0.25, w: 5.8, h: 3.6 },
+          { x: 13.5,  y: 11.2, z: -2.0, ry: -0.55, w: 6.2, h: 3.9 }
+        ];
+
+        const holoScreens = screenConfigs.map((cfg, idx) => {
+          const geo = new THREE.PlaneGeometry(cfg.w, cfg.h);
+          const mat = new THREE.MeshBasicMaterial({
+            map: createHoloScreenTexture(idx + 1),
+            transparent: true,
+            opacity: 0.82,
+            side: THREE.DoubleSide,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(cfg.x, cfg.y, cfg.z);
+          mesh.rotation.y = cfg.ry;
+          mesh.userData = { baseY: cfg.y, baseX: cfg.x, phase: idx * 1.1 };
+          screenGroup.add(mesh);
+          return mesh;
+        });
+        scene.add(screenGroup);
+
+        // --- E. Floating Ice / Light Particles ---
+        const particleCount = 220;
+        const pPositions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          pPositions[i * 3] = (Math.random() - 0.5) * 48;
+          pPositions[i * 3 + 1] = Math.random() * 22 + 0.5;
+          pPositions[i * 3 + 2] = (Math.random() - 0.5) * 48;
+        }
+        const particleGeo = new THREE.BufferGeometry();
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+        const particleMat = new THREE.PointsMaterial({
+          color: 0xbae6fd,
+          size: 0.16,
+          transparent: true,
+          opacity: 0.75,
+          blending: THREE.AdditiveBlending
+        });
+        const particles = new THREE.Points(particleGeo, particleMat);
+        scene.add(particles);
+
+        // --- F. Scroll + Mouse / Touch Interactive State ---
+        let scrollProgress = 0;
+        let smoothScroll = 0;
+        let targetMouseX = 0;
+        let targetMouseY = 0;
+        let smoothMouseX = 0;
+        let smoothMouseY = 0;
+
+        const updateScrollProgress = () => {
+          const maxScroll = Math.max(heroSection.offsetHeight, 600);
+          scrollProgress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1.35);
+        };
+
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        updateScrollProgress();
+
+        window.addEventListener('mousemove', (e) => {
+          targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length > 0) {
+            targetMouseX = (e.touches[0].clientX / window.innerWidth - 0.5) * 2;
+            targetMouseY = (e.touches[0].clientY / window.innerHeight - 0.5) * 2;
+          }
+        }, { passive: true });
+
+        // Responsive Resize Handler
+        const handleResize = () => {
+          const w = heroSection.clientWidth;
+          const h = heroSection.clientHeight;
+          if (w === 0 || h === 0) return;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        };
+        window.addEventListener('resize', handleResize);
+
+        // --- G. Animation Loop (Smooth 60fps Scroll Fly-Through) ---
+        const clock = new THREE.Clock();
+        const animate = () => {
+          requestAnimationFrame(animate);
+          const elapsed = clock.getElapsedTime();
+
+          // Smooth interpolation for buttery scroll & mouse motion
+          smoothScroll += (scrollProgress - smoothScroll) * 0.08;
+          smoothMouseX += (targetMouseX - smoothMouseX) * 0.05;
+          smoothMouseY += (targetMouseY - smoothMouseY) * 0.05;
+
+          // Camera flies forward down the glowing boulevard as user scrolls
+          camera.position.z = 24 - smoothScroll * 15.5;
+          camera.position.y = 4.2 + smoothScroll * 3.8 - smoothMouseY * 0.85;
+          camera.position.x = smoothMouseX * 2.2;
+          camera.lookAt(smoothMouseX * 0.8, 5.2 + smoothScroll * 1.4, -12);
+
+          // Gently float holographic screens & spread them slightly on scroll
+          holoScreens.forEach((scr) => {
+            scr.position.y = scr.userData.baseY + Math.sin(elapsed * 1.1 + scr.userData.phase) * 0.35 + smoothScroll * 1.8;
+            scr.position.x = scr.userData.baseX * (1 + smoothScroll * 0.12);
+          });
+
+          // Subtle upward drift on ice particles
+          particles.rotation.y = elapsed * 0.025 + smoothScroll * 0.3;
+          particles.position.y = (elapsed * 0.25) % 2.5;
+
+          // Subtle 3D depth parallax on the glowing foreground headline
+          if (parallaxContent) {
+            const translateY = smoothScroll * 42;
+            const scale = 1 - Math.min(smoothScroll * 0.08, 0.1);
+            parallaxContent.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
+          }
+
+          renderer.render(scene, camera);
+        };
+
+        animate();
+      } catch (err) {
+        console.warn('3D Hero fallback active:', err);
+      }
     });
   </script>
 </body>
