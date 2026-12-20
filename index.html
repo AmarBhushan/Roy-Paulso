@@ -18,25 +18,84 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            slateDark: '#0f172a',
+            slateMid: '#1e293b',
+            amberAccent: '#f59e0b',
+            amberHover: '#d97706',
           }
         }
       }
     };
   </script>
 
-  <!-- Three.js r128 for Full-Page 3D Crystal City & Scroll Fly-Through -->
+  <!-- Three.js r128 for Interactive 3D Hero Scene -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
-    /* Base dark icy-blue atmospheric fallback if WebGL is unavailable */
+    /* Base dark icy-blue background */
     body {
       background-color: #020817;
+    }
+
+    /* GPU-composited fixed ambient background (eliminates background-attachment: fixed scroll lag) */
+    .ambient-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #020817;
       background-image:
-        radial-gradient(circle at 50% 15%, rgba(14, 165, 233, 0.22) 0%, rgba(2, 8, 23, 0.96) 55%),
-        radial-gradient(circle at 15% 60%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.12) 0%, transparent 45%);
-      background-attachment: fixed;
+        radial-gradient(circle at 16% 18%, rgba(14, 165, 233, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 84% 48%, rgba(56, 189, 248, 0.13) 0%, transparent 44%),
+        radial-gradient(circle at 28% 86%, rgba(245, 158, 11, 0.09) 0%, transparent 40%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      transform: translateZ(0);
+    }
+
+    /* Lightweight wrapper for lower sections gliding smoothly over the GPU ambient layer */
+    .lower-sections-bg {
+      background: linear-gradient(180deg, rgba(2, 8, 23, 0.92) 0%, rgba(3, 11, 28, 0.45) 180px, rgba(3, 11, 28, 0.35) 100%);
+    }
+
+    /* Top scroll progress laser bar */
+    #scroll-progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8 0%, #7dd3fc 50%, #f59e0b 100%);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+      transform-origin: left center;
+      pointer-events: none;
+    }
+
+    /* Hairline luminous section divider */
+    .divider-glow {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.45) 35%, rgba(245, 158, 11, 0.45) 65%, transparent 100%);
+    }
+
+    /* Subtle shimmer sweep on primary CTA buttons */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.38) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+    }
+    .btn-shimmer:hover::after {
+      transform: translateX(120%);
     }
 
     /* Subtle range slider styling for the estimate calculator */
@@ -74,25 +133,22 @@
       box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
     }
 
-    /* Full-Page Fixed 3D WebGL Scene Canvas */
+    /* 3D Futuristic Icy-Blue Hero Canvas & Glowing Chrome Typography */
     #hero-3d-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       display: block;
       z-index: 0;
-      pointer-events: none;
     }
 
-    /* Glowing Chrome-to-Ice-Blue 3D Typography */
     .hero-glow-title {
       background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 45%, #7dd3fc 85%, #38bdf8 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.78)) drop-shadow(0 4px 12px rgba(2, 8, 23, 0.95));
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.75)) drop-shadow(0 4px 12px rgba(2, 8, 23, 0.95));
       letter-spacing: -0.02em;
     }
 
@@ -110,31 +166,49 @@
 
     .hero-radial-vignette {
       background:
-        radial-gradient(circle at 50% 28%, rgba(56, 189, 248, 0.14) 0%, rgba(2, 8, 23, 0.32) 48%, rgba(2, 8, 23, 0.85) 100%);
+        radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.16) 0%, rgba(2, 8, 23, 0.25) 48%, rgba(2, 8, 23, 0.88) 100%);
     }
 
-    /* Unified 3D Glassmorphic Panels & Interactive 3D Tilt Cards */
+    /* Seamless atmospheric fade connecting the 3D Hero into the lower sections */
+    .hero-bottom-fade {
+      background: linear-gradient(180deg, transparent 0%, rgba(2, 8, 23, 0.65) 55%, #020817 100%);
+    }
+
+    /* Unified 3D Glassmorphic Panels & Interactive 3D Tilt Cards (optimized blur for 60fps scroll) */
     .glass-3d {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.78) 0%, rgba(2, 8, 23, 0.86) 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      position: relative;
+      background: linear-gradient(145deg, rgba(13, 24, 46, 0.82) 0%, rgba(2, 8, 23, 0.9) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(56, 189, 248, 0.24);
       box-shadow:
-        0 18px 40px -15px rgba(2, 8, 23, 0.88),
-        inset 0 1px 0 rgba(186, 230, 253, 0.16);
+        0 16px 36px -14px rgba(2, 8, 23, 0.88),
+        inset 0 1px 0 rgba(186, 230, 253, 0.18);
     }
 
     .tilt-3d {
       transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tilt-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .tilt-3d:hover::before {
+      opacity: 1;
     }
     .tilt-3d:hover {
-      border-color: rgba(56, 189, 248, 0.58);
+      border-color: rgba(56, 189, 248, 0.6);
       box-shadow:
         0 24px 48px -14px rgba(2, 8, 23, 0.94),
-        0 0 24px rgba(56, 189, 248, 0.2),
-        inset 0 1px 0 rgba(224, 242, 254, 0.28);
+        0 0 28px rgba(56, 189, 248, 0.22),
+        inset 0 1px 0 rgba(224, 242, 254, 0.32);
     }
 
     /* Safe 3D Perspective Scroll-Reveal (visible by default unless JS activates animation) */
@@ -150,19 +224,20 @@
       transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
     }
 
-    /* Subtle dark atmospheric veil on lower sections so text stays crisp over the 3D canvas */
+    /* Subtle dark atmospheric veil on lower sections */
     .section-veil {
-      background: linear-gradient(180deg, rgba(2, 8, 23, 0.54) 0%, rgba(4, 15, 36, 0.72) 50%, rgba(2, 8, 23, 0.62) 100%);
+      background: linear-gradient(180deg, rgba(2, 8, 23, 0.2) 0%, rgba(4, 15, 36, 0.42) 50%, rgba(2, 8, 23, 0.28) 100%);
     }
   </style>
 </head>
 <body class="font-sans text-slate-100 antialiased selection:bg-amber-500 selection:text-slate-950 overflow-x-hidden">
 
-  <!-- ==================== GLOBAL FULL-PAGE 3D WEBGL SCENE ==================== -->
-  <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
+  <!-- GPU-Composited Ambient Background Layer for Smooth 60fps Scrolling -->
+  <div class="ambient-bg-layer" aria-hidden="true"></div>
 
   <!-- ==================== STICKY NAVIGATION BAR ==================== -->
-  <header class="sticky top-0 z-40 bg-[#020817]/85 backdrop-blur-xl border-b border-sky-400/20">
+  <header class="sticky top-0 z-40 bg-[#020817]/88 backdrop-blur-md border-b border-sky-400/20">
+    <div id="scroll-progress-bar" aria-hidden="true"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <!-- Brand Logo -->
@@ -213,88 +288,107 @@
   </header>
 
   <!-- ==================== 3D INTERACTIVE HERO SECTION ==================== -->
-  <section id="top" class="relative z-10 min-h-[90vh] text-white overflow-hidden flex flex-col justify-between">
+  <section id="top" class="relative z-10 min-h-[92vh] bg-[#020817] text-white overflow-hidden flex flex-col justify-between">
+    <!-- Three.js 3D WebGL Canvas -->
+    <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
+
     <!-- Subtle Atmospheric Vignette Overlay for Text Legibility -->
-    <div class="absolute inset-0 hero-radial-vignette pointer-events-none z-0"></div>
+    <div class="absolute inset-0 hero-radial-vignette pointer-events-none z-[1]"></div>
+    <!-- Seamless Bottom Horizon Fade into Lower Sections -->
+    <div class="absolute bottom-0 inset-x-0 h-28 hero-bottom-fade pointer-events-none z-[2]"></div>
 
     <!-- Foreground Hero Content -->
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12 sm:pt-20 sm:pb-16 w-full flex-1 flex flex-col justify-between">
-      <div id="hero-parallax-content" class="text-center max-w-4xl mx-auto my-auto">
-        <!-- Location / Licencing Pill -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/40 backdrop-blur-md text-sky-200 text-xs sm:text-sm font-bold tracking-wide uppercase mb-6">
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-12 flex-1 flex flex-col justify-between">
+      <!-- Centered 3D Slogan & Headline (driven directly by rAF for zero CSS/JS stutter) -->
+      <div id="hero-parallax-content" class="max-w-4xl mx-auto text-center my-auto will-change-transform">
+        <!-- Location Eyebrow -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/40 backdrop-blur-md text-sky-200 text-xs font-bold uppercase tracking-widest mb-6 shadow-lg shadow-sky-500/10">
           <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-          Sydney &bull; NSW Licensed &amp; Fully Insured Civil Contractors
+          Roy&rsquo;s Harbourbuilt &bull; Sydney &amp; NSW
         </div>
 
-        <!-- Glowing 3D Slogan Headline -->
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.06] hero-glow-title">
-          If You Can Dream It<br />We Can Build It
+        <!-- Iconic Glowing 3D-Style Title matching the Reference Visual -->
+        <h1 class="hero-glow-title text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight">
+          If You Can Dream It<br />
+          We Can Build It
         </h1>
 
-        <!-- Subtitle -->
-        <p class="mt-6 text-base sm:text-xl text-sky-100/90 max-w-2xl mx-auto leading-relaxed hero-glow-subtitle">
-          Top quality <strong class="text-white">Residential &amp; Commercial Concrete, Excavation, Formwork &amp; Steel Fixing</strong> across Greater Sydney&mdash;delivered at affordable prices with a professional finish.
+        <p class="hero-glow-subtitle mt-6 text-base sm:text-xl text-sky-100/90 leading-relaxed max-w-2xl mx-auto font-medium">
+          Top quality residential &amp; commercial <span class="text-amber-400 font-bold">Concreting, Excavation, Formwork &amp; Steel Fixing</span> across Greater Sydney &mdash; engineered with precision and built to last.
         </p>
 
-        <!-- Primary CTA Buttons -->
-        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#quote"
-            class="w-full sm:w-auto px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-base shadow-xl shadow-amber-500/30 transition">
-            Get a Free Quote
+        <!-- Primary CTAs -->
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#calculator" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-base shadow-xl shadow-amber-500/30 transition">
+            Calculate Instant Estimate
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
           </a>
-          <a href="#calculator"
-            class="w-full sm:w-auto px-8 py-4 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/45 backdrop-blur-md text-white font-bold text-base transition">
-            Try Instant Estimator
+          <a href="#quote" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-sky-950/75 hover:bg-sky-900/85 backdrop-blur-md border border-sky-400/45 hover:border-sky-300 text-white font-bold text-base shadow-lg shadow-sky-500/10 transition">
+            Request Site Inspection
           </a>
         </div>
 
         <!-- Trust Badges -->
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-sky-200/85">
-          <span class="flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-semibold text-sky-100">
+          <div class="flex items-center gap-2 bg-slate-950/65 backdrop-blur-md border border-sky-400/25 px-3.5 py-2 rounded-lg">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            NSW Fair Trading Licensed
+          </div>
+          <div class="flex items-center gap-2 bg-slate-950/65 backdrop-blur-md border border-sky-400/25 px-3.5 py-2 rounded-lg">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
             $20M Public Liability
-          </span>
-          <span class="flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </div>
+          <div class="flex items-center gap-2 bg-slate-950/65 backdrop-blur-md border border-sky-400/25 px-3.5 py-2 rounded-lg">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
-            AS 3600 Compliant
-          </span>
-          <span class="flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-            Owned Sydney Fleet
-          </span>
+            Commercial &amp; Residential
+          </div>
+        </div>
+
+        <!-- Subtle Scroll Hint -->
+        <div class="mt-8 inline-flex flex-col items-center text-sky-300/80 text-xs font-semibold tracking-widest uppercase">
+          <span>Scroll to Fly Through</span>
+          <svg class="w-4 h-4 mt-1 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
         </div>
       </div>
 
       <!-- Animated Stat Counters -->
-      <div id="stats-strip" class="mt-12 pt-8 border-t border-sky-500/20 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-        <div class="glass-3d tilt-3d rounded-2xl p-5 text-center sm:text-left">
+      <div id="stats-strip" class="mt-10 pt-8 border-t border-sky-500/20 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+        <div class="bg-slate-950/65 backdrop-blur-md border border-sky-400/20 rounded-2xl p-5 text-center sm:text-left">
           <div class="text-3xl sm:text-4xl font-black text-sky-300">
             <span class="stat-counter" data-target="850" data-suffix="+">850+</span>
           </div>
-          <p class="mt-1 text-sm font-medium text-sky-100/80">Sydney Projects Completed</p>
+          <p class="mt-1 text-sm font-medium text-slate-300">Sydney Projects Completed</p>
         </div>
-        <div class="glass-3d tilt-3d rounded-2xl p-5 text-center sm:text-left">
+        <div class="bg-slate-950/65 backdrop-blur-md border border-sky-400/20 rounded-2xl p-5 text-center sm:text-left">
           <div class="text-3xl sm:text-4xl font-black text-sky-300">
             <span class="stat-counter" data-target="45000" data-suffix="+">45,000+</span>
             <span class="text-xl font-bold text-sky-400">m&sup3;</span>
           </div>
-          <p class="mt-1 text-sm font-medium text-sky-100/80">Structural Concrete Poured</p>
+          <p class="mt-1 text-sm font-medium text-slate-300">Structural Concrete Poured</p>
         </div>
-        <div class="glass-3d tilt-3d rounded-2xl p-5 text-center sm:text-left">
+        <div class="bg-slate-950/65 backdrop-blur-md border border-sky-400/20 rounded-2xl p-5 text-center sm:text-left">
           <div class="text-3xl sm:text-4xl font-black text-sky-300">
             <span class="stat-counter" data-target="15" data-suffix="+">15+</span>
           </div>
-          <p class="mt-1 text-sm font-medium text-sky-100/80">Years Industry Experience</p>
+          <p class="mt-1 text-sm font-medium text-slate-300">Years Industry Experience</p>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- ==================== LOWER SECTIONS WRAPPER (DEDICATED ICY-BLUE ARCHITECTURAL BACKGROUND) ==================== -->
+  <div class="lower-sections-bg relative z-10">
+  <div class="divider-glow w-full" aria-hidden="true"></div>
 
   <!-- ==================== WHY CHOOSE US (VALUE PROPOSITION CARDS) ==================== -->
   <section class="relative z-10 py-20 section-veil border-y border-sky-400/15">
@@ -917,6 +1011,16 @@
     </div>
   </footer>
 
+  </div> <!-- End Lower Sections Wrapper -->
+
+  <!-- Floating Back-to-Top Button -->
+  <button id="back-to-top-btn" type="button" aria-label="Scroll back to top"
+    class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-slate-950/85 hover:bg-sky-950 border border-sky-400/45 text-sky-300 hover:text-white shadow-xl shadow-sky-500/20 backdrop-blur-md flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
   <!-- ==================== PROJECT DETAIL MODAL ==================== -->
   <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#020817]/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="glass-3d rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
@@ -996,6 +1100,42 @@
         link.addEventListener('click', () => toggleMobileMenu(true));
       });
 
+      /* Scroll Progress Laser Bar & Floating Back-to-Top Button (rAF throttled) */
+      const scrollProgressBar = document.getElementById('scroll-progress-bar');
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+      let scrollUiTicking = false;
+
+      const updateScrollUi = () => {
+        scrollUiTicking = false;
+        const scrollTop = window.scrollY || window.pageYOffset;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(Math.max((scrollTop / docHeight) * 100, 0), 100) : 0;
+
+        if (scrollProgressBar) {
+          scrollProgressBar.style.width = pct.toFixed(2) + '%';
+        }
+        if (backToTopBtn) {
+          const show = scrollTop > 480;
+          backToTopBtn.classList.toggle('opacity-0', !show);
+          backToTopBtn.classList.toggle('translate-y-4', !show);
+          backToTopBtn.classList.toggle('pointer-events-none', !show);
+        }
+      };
+
+      window.addEventListener('scroll', () => {
+        if (!scrollUiTicking) {
+          scrollUiTicking = true;
+          requestAnimationFrame(updateScrollUi);
+        }
+      }, { passive: true });
+      updateScrollUi();
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
       /* ---------------------------------------------------------
          1. ANIMATED HERO STAT COUNTERS
       --------------------------------------------------------- */
@@ -1056,15 +1196,19 @@
 
           card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
-            const rotateX = (-y * 8).toFixed(2);
-            const rotateY = (x * 8).toFixed(2);
+            const relX = e.clientX - rect.left;
+            const relY = e.clientY - rect.top;
+            const x = relX / rect.width - 0.5;
+            const y = relY / rect.height - 0.5;
+            const rotateX = (-y * 7).toFixed(2);
+            const rotateY = (x * 7).toFixed(2);
+            card.style.setProperty('--mx', `${relX.toFixed(0)}px`);
+            card.style.setProperty('--my', `${relY.toFixed(0)}px`);
             card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(6px)`;
           });
 
           card.addEventListener('mouseleave', () => {
-            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+            card.style.transform = '';
           });
         });
       };
@@ -1671,24 +1815,26 @@
     };
 
     /* ---------------------------------------------------------
-       7. FULL-PAGE THREE.JS 3D FUTURISTIC CRYSTAL CITY SCENE
+       7. THREE.JS 3D FUTURISTIC CRYSTAL CITY HERO SCENE
+          (Moves dynamically with scroll & mouse/touch parallax)
     --------------------------------------------------------- */
     const init3DScene = () => {
       const canvas = document.getElementById('hero-3d-canvas');
       const heroSection = document.getElementById('top');
       const parallaxContent = document.getElementById('hero-parallax-content');
-      if (!canvas || typeof THREE === 'undefined') return;
+      if (!canvas || !heroSection || typeof THREE === 'undefined') return;
 
       try {
+        // Scene, Camera & Renderer Setup
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x020817);
-        scene.fog = new THREE.FogExp2(0x030e24, 0.018);
+        scene.fog = new THREE.FogExp2(0x030e24, 0.022);
 
         const camera = new THREE.PerspectiveCamera(
           52,
-          window.innerWidth / Math.max(window.innerHeight, 1),
+          heroSection.clientWidth / Math.max(heroSection.clientHeight, 1),
           0.1,
-          240
+          200
         );
         camera.position.set(0, 4.2, 24);
 
@@ -1697,341 +1843,433 @@
           antialias: true,
           powerPreference: 'high-performance'
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(window.innerWidth, window.innerHeight, false);
+        // Cap DPR at 1.5 for crisp visuals with significantly smoother scroll performance
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(heroSection.clientWidth, heroSection.clientHeight, false);
 
-        // Lighting
-        scene.add(new THREE.AmbientLight(0x38bdf8, 0.58));
+        // Lighting: Dramatic overhead icy-blue glow + rim highlights
+        const ambientLight = new THREE.AmbientLight(0x38bdf8, 0.55);
+        scene.add(ambientLight);
 
-        const topLight = new THREE.PointLight(0xe0f2fe, 2.4, 90);
-        topLight.position.set(0, 22, -6);
-        scene.add(topLight);
+        const topGlowLight = new THREE.PointLight(0xe0f2fe, 2.8, 95);
+        topGlowLight.position.set(0, 22, -14);
+        scene.add(topGlowLight);
 
-        const leftCrystalLight = new THREE.PointLight(0x38bdf8, 1.8, 45);
-        leftCrystalLight.position.set(-14, 5, 10);
+        const leftCrystalLight = new THREE.PointLight(0x0ea5e9, 2.2, 45);
+        leftCrystalLight.position.set(-14, 6, 12);
         scene.add(leftCrystalLight);
 
-        const rightCrystalLight = new THREE.PointLight(0x0ea5e9, 1.8, 45);
-        rightCrystalLight.position.set(14, 5, 10);
+        const rightCrystalLight = new THREE.PointLight(0x38bdf8, 2.2, 45);
+        rightCrystalLight.position.set(14, 6, 12);
         scene.add(rightCrystalLight);
 
-        // Reflective Ground & Cyber Grid
-        const ground = new THREE.Mesh(
-          new THREE.PlaneGeometry(160, 180),
-          new THREE.MeshStandardMaterial({ color: 0x04122b, roughness: 0.2, metalness: 0.78 })
-        );
-        ground.rotation.x = -Math.PI / 2;
-        ground.position.set(0, 0, -35);
-        scene.add(ground);
+        // --- A. Reflective Ice Floor & Glowing City Boulevard ---
+        const floorGeo = new THREE.PlaneGeometry(140, 140, 32, 32);
+        const floorMat = new THREE.MeshPhongMaterial({
+          color: 0x04122b,
+          specular: 0x7dd3fc,
+          shininess: 95,
+          transparent: true,
+          opacity: 0.95
+        });
+        const floor = new THREE.Mesh(floorGeo, floorMat);
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = 0;
+        scene.add(floor);
 
-        const gridHelper = new THREE.GridHelper(160, 64, 0x38bdf8, 0x0c4a6e);
-        gridHelper.position.set(0, 0.02, -35);
+        // Subtle glowing cyan grid on floor
+        const gridHelper = new THREE.GridHelper(110, 44, 0x38bdf8, 0x0c2d57);
+        gridHelper.position.y = 0.02;
+        gridHelper.material.opacity = 0.35;
         gridHelper.material.transparent = true;
-        gridHelper.material.opacity = 0.25;
         scene.add(gridHelper);
 
-        // Glowing Boulevard Light Trails
-        const trailMat = new THREE.MeshBasicMaterial({
-          color: 0x7dd3fc,
+        // Glowing Highway Light-Streaks leading into the skyline
+        const roadGroup = new THREE.Group();
+        const createRoadTrail = (xOffset, width, colorHex, opacity) => {
+          const curvePoints = [
+            new THREE.Vector3(xOffset * 2.2, 0.06, 28),
+            new THREE.Vector3(xOffset * 1.3, 0.06, 14),
+            new THREE.Vector3(xOffset * 0.7, 0.06, 2),
+            new THREE.Vector3(xOffset * 0.35, 0.06, -18)
+          ];
+          const curve = new THREE.CatmullRomCurve3(curvePoints);
+          const tubeGeo = new THREE.TubeGeometry(curve, 36, width, 6, false);
+          const tubeMat = new THREE.MeshBasicMaterial({
+            color: colorHex,
+            transparent: true,
+            opacity: opacity
+          });
+          return new THREE.Mesh(tubeGeo, tubeMat);
+        };
+        roadGroup.add(createRoadTrail(0, 0.08, 0xe0f2fe, 0.85));
+        roadGroup.add(createRoadTrail(-1.6, 0.055, 0x38bdf8, 0.75));
+        roadGroup.add(createRoadTrail(1.6, 0.055, 0x38bdf8, 0.75));
+        roadGroup.add(createRoadTrail(-3.4, 0.035, 0x0284c7, 0.55));
+        roadGroup.add(createRoadTrail(3.4, 0.035, 0x0284c7, 0.55));
+        scene.add(roadGroup);
+
+        // Subtle glowing light pulses gliding down the boulevard toward the city
+        const pulseOrbs = [];
+        const pulseGeo = new THREE.SphereGeometry(0.16, 10, 10);
+        const pulseMat = new THREE.MeshBasicMaterial({
+          color: 0xe0f2fe,
           transparent: true,
-          opacity: 0.65
+          opacity: 0.9
         });
-        [-2.2, -0.75, 0.75, 2.2].forEach((xOffset) => {
-          const trail = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 110), trailMat);
-          trail.rotation.x = -Math.PI / 2;
-          trail.position.set(xOffset, 0.04, -20);
-          scene.add(trail);
+        [-1.6, 0, 1.6].forEach((lane, idx) => {
+          const orb = new THREE.Mesh(pulseGeo, pulseMat);
+          orb.userData = { lane, offset: idx * 0.33 };
+          scene.add(orb);
+          pulseOrbs.push(orb);
         });
 
-        // Foreground Left & Right Faceted Crystal Clusters
-        const crystalMat = new THREE.MeshStandardMaterial({
-          color: 0x7dd3fc,
-          emissive: 0x075985,
-          emissiveIntensity: 0.4,
-          roughness: 0.15,
-          metalness: 0.3,
+        // --- B. Foreground Left & Right Faceted Crystal Formations ---
+        const crystalGroup = new THREE.Group();
+        const crystalMat = new THREE.MeshPhongMaterial({
+          color: 0x1e40af,
+          emissive: 0x07244a,
+          specular: 0xe0f2fe,
+          shininess: 140,
           transparent: true,
-          opacity: 0.78,
+          opacity: 0.82,
           flatShading: true
         });
         const crystalEdgeMat = new THREE.LineBasicMaterial({
-          color: 0xe0f2fe,
+          color: 0xbae6fd,
           transparent: true,
-          opacity: 0.55
+          opacity: 0.75
         });
 
-        const addCrystalCluster = (side) => {
-          const specs = [
-            { x: side * 12.5, z: 12, h: 7.5, r: 1.5, tiltZ: -side * 0.22 },
-            { x: side * 10.2, z: 9, h: 5.8, r: 1.2, tiltZ: -side * 0.14 },
-            { x: side * 14.8, z: 7, h: 9.0, r: 1.7, tiltZ: -side * 0.28 },
-            { x: side * 8.6, z: 14, h: 4.2, r: 0.95, tiltZ: -side * 0.18 },
-            { x: side * 11.4, z: 4, h: 6.4, r: 1.3, tiltZ: -side * 0.12 }
-          ];
-          specs.forEach((c) => {
-            const geo = new THREE.ConeGeometry(c.r, c.h, 6);
-            const mesh = new THREE.Mesh(geo, crystalMat);
-            mesh.position.set(c.x, c.h / 2 - 0.3, c.z);
-            mesh.rotation.z = c.tiltZ;
-            scene.add(mesh);
+        const addCrystalSpire = (x, z, radius, height, tiltX, tiltZ) => {
+          const spire = new THREE.Group();
+          const bodyH = height * 0.72;
+          const tipH = height * 0.28;
 
-            const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), crystalEdgeMat);
-            edges.position.copy(mesh.position);
-            edges.rotation.copy(mesh.rotation);
-            scene.add(edges);
-          });
+          const bodyGeo = new THREE.CylinderGeometry(radius * 0.82, radius, bodyH, 6);
+          const bodyMesh = new THREE.Mesh(bodyGeo, crystalMat);
+          bodyMesh.position.y = bodyH / 2;
+
+          const tipGeo = new THREE.ConeGeometry(radius * 0.82, tipH, 6);
+          const tipMesh = new THREE.Mesh(tipGeo, crystalMat);
+          tipMesh.position.y = bodyH + tipH / 2;
+
+          const bodyEdges = new THREE.LineSegments(new THREE.EdgesGeometry(bodyGeo), crystalEdgeMat);
+          bodyEdges.position.copy(bodyMesh.position);
+          const tipEdges = new THREE.LineSegments(new THREE.EdgesGeometry(tipGeo), crystalEdgeMat);
+          tipEdges.position.copy(tipMesh.position);
+
+          spire.add(bodyMesh, tipMesh, bodyEdges, tipEdges);
+          spire.position.set(x, 0, z);
+          spire.rotation.set(tiltX, Math.random() * Math.PI, tiltZ);
+          crystalGroup.add(spire);
         };
-        addCrystalCluster(-1);
-        addCrystalCluster(1);
 
-        // Downtown Skyline & Wireframe Skyscrapers
-        const buildingSolidMat = new THREE.MeshStandardMaterial({
-          color: 0x061530,
-          emissive: 0x082f49,
-          emissiveIntensity: 0.45,
-          roughness: 0.35,
-          metalness: 0.65
+        // Left foreground crystal cluster
+        addCrystalSpire(-11.5, 11.5, 1.3, 6.2, 0.12, -0.22);
+        addCrystalSpire(-9.2, 13.5, 0.9, 4.3, 0.08, -0.35);
+        addCrystalSpire(-13.8, 9.0, 1.5, 7.2, -0.05, -0.15);
+        addCrystalSpire(-7.5, 14.8, 0.65, 2.8, 0.15, -0.42);
+        addCrystalSpire(-12.5, 15.2, 1.1, 4.8, 0.2, -0.18);
+
+        // Right foreground crystal cluster
+        addCrystalSpire(11.5, 11.5, 1.35, 6.4, 0.1, 0.24);
+        addCrystalSpire(9.0, 13.8, 0.95, 4.5, 0.06, 0.34);
+        addCrystalSpire(14.0, 8.8, 1.5, 7.0, -0.08, 0.16);
+        addCrystalSpire(7.4, 15.0, 0.65, 2.9, 0.14, 0.4);
+        addCrystalSpire(12.6, 15.0, 1.05, 4.6, 0.18, 0.2);
+
+        scene.add(crystalGroup);
+
+        // --- C. Central City Skyline + Tall Holographic Wireframe Skyscrapers ---
+        const cityGroup = new THREE.Group();
+        const darkBuildingMat = new THREE.MeshPhongMaterial({
+          color: 0x06152d,
+          emissive: 0x031129,
+          specular: 0x38bdf8,
+          shininess: 80
         });
-        const wireTowerMat = new THREE.LineBasicMaterial({
+        const buildingEdgeMat = new THREE.LineBasicMaterial({
           color: 0x38bdf8,
           transparent: true,
-          opacity: 0.58
+          opacity: 0.45
         });
 
-        [
-          { x: -9.5, z: -14, w: 2.2, h: 7.0, d: 2.2 },
-          { x: -6.5, z: -12, w: 2.0, h: 9.5, d: 2.0 },
-          { x: -3.5, z: -15, w: 2.4, h: 6.2, d: 2.4 },
-          { x: 0.0,  z: -16, w: 2.6, h: 8.4, d: 2.6 },
-          { x: 3.6,  z: -14, w: 2.1, h: 7.2, d: 2.1 },
-          { x: 6.8,  z: -12, w: 2.3, h: 9.0, d: 2.3 },
-          { x: 9.8,  z: -15, w: 2.2, h: 6.8, d: 2.2 }
-        ].forEach((b) => {
-          const geo = new THREE.BoxGeometry(b.w, b.h, b.d);
-          const mesh = new THREE.Mesh(geo, buildingSolidMat);
-          mesh.position.set(b.x, b.h / 2, b.z);
-          scene.add(mesh);
-
-          const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), wireTowerMat);
+        // Low-to-mid downtown skyline silhouettes in center
+        const downtownSpecs = [
+          [-6.2, -8, 1.6, 4.2, 1.6], [-4.4, -7.2, 1.4, 5.8, 1.4],
+          [-2.8, -6.5, 1.5, 4.8, 1.5], [-1.2, -7.8, 1.6, 6.4, 1.6],
+          [0.4, -6.8, 1.4, 5.0, 1.4], [2.1, -7.5, 1.7, 6.1, 1.5],
+          [3.9, -6.9, 1.5, 4.6, 1.5], [5.7, -8.0, 1.6, 5.2, 1.6],
+          [-3.6, -9.8, 1.8, 7.2, 1.8], [3.2, -9.6, 1.8, 7.0, 1.8]
+        ];
+        downtownSpecs.forEach(([x, z, w, h, d]) => {
+          const geo = new THREE.BoxGeometry(w, h, d);
+          const mesh = new THREE.Mesh(geo, darkBuildingMat);
+          mesh.position.set(x, h / 2, z);
+          const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), buildingEdgeMat);
           edges.position.copy(mesh.position);
-          scene.add(edges);
+          cityGroup.add(mesh, edges);
         });
 
-        [
-          { x: -7.8, z: -24, w: 3.4, h: 21, d: 3.4 },
-          { x: 0.4,  z: -28, w: 4.0, h: 25, d: 4.0 },
-          { x: 8.2,  z: -23, w: 3.2, h: 22, d: 3.2 },
-          { x: -15,  z: -32, w: 3.8, h: 19, d: 3.8 },
-          { x: 15.5, z: -34, w: 3.8, h: 20, d: 3.8 }
-        ].forEach((t) => {
-          const towerWire = new THREE.LineSegments(
-            new THREE.EdgesGeometry(new THREE.BoxGeometry(t.w, t.h, t.d)),
-            wireTowerMat
-          );
-          towerWire.position.set(t.x, t.h / 2, t.z);
-          scene.add(towerWire);
-
-          const spireWire = new THREE.LineSegments(
-            new THREE.EdgesGeometry(new THREE.ConeGeometry(t.w * 0.45, 5.5, 4)),
-            wireTowerMat
-          );
-          spireWire.position.set(t.x, t.h + 2.75, t.z);
-          spireWire.rotation.y = Math.PI / 4;
-          scene.add(spireWire);
+        // Towering Futuristic Holographic Wireframe Skyscrapers behind the city
+        const holoFillMat = new THREE.MeshPhongMaterial({
+          color: 0x0ea5e9,
+          emissive: 0x0369a1,
+          transparent: true,
+          opacity: 0.22,
+          side: THREE.DoubleSide
+        });
+        const holoWireMat = new THREE.LineBasicMaterial({
+          color: 0x7dd3fc,
+          transparent: true,
+          opacity: 0.8
         });
 
-        // Floating Procedural Holographic Blueprint Panels
-        const createHoloPanelTexture = (title) => {
-          const c = document.createElement('canvas');
-          c.width = 256;
-          c.height = 160;
-          const ctx = c.getContext('2d');
-          ctx.fillStyle = 'rgba(7, 25, 56, 0.72)';
-          ctx.fillRect(0, 0, 256, 160);
-          ctx.strokeStyle = 'rgba(125, 211, 252, 0.9)';
-          ctx.lineWidth = 4;
-          ctx.strokeRect(2, 2, 252, 156);
+        const addHoloTower = (x, z, w, h, d, hasSpire) => {
+          const tower = new THREE.Group();
+          const baseGeo = new THREE.BoxGeometry(w, h, d, 1, 5, 1);
+          const baseMesh = new THREE.Mesh(baseGeo, holoFillMat);
+          baseMesh.position.y = h / 2;
+          const baseWire = new THREE.LineSegments(new THREE.EdgesGeometry(baseGeo), holoWireMat);
+          baseWire.position.y = h / 2;
+          tower.add(baseMesh, baseWire);
 
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
-          ctx.fillRect(10, 10, 236, 24);
-          ctx.fillStyle = '#e0f2fe';
-          ctx.font = 'bold 12px monospace';
-          ctx.fillText(title, 18, 26);
+          if (hasSpire) {
+            const roofGeo = new THREE.ConeGeometry(w * 0.72, h * 0.22, 4);
+            const roofMesh = new THREE.Mesh(roofGeo, holoFillMat);
+            roofMesh.position.y = h + (h * 0.11);
+            roofMesh.rotation.y = Math.PI / 4;
+            const roofWire = new THREE.LineSegments(new THREE.EdgesGeometry(roofGeo), holoWireMat);
+            roofWire.position.copy(roofMesh.position);
+            roofWire.rotation.copy(roofMesh.rotation);
 
-          for (let i = 0; i < 6; i++) {
-            ctx.fillStyle = i % 2 === 0 ? 'rgba(125, 211, 252, 0.65)' : 'rgba(56, 189, 248, 0.4)';
-            const w = 90 + ((i * 37) % 120);
-            ctx.fillRect(18, 48 + i * 16, w, 6);
+            // Tall needle antenna
+            const needleGeo = new THREE.CylinderGeometry(0.03, 0.06, 4.5, 6);
+            const needleMesh = new THREE.Mesh(needleGeo, new THREE.MeshBasicMaterial({ color: 0xe0f2fe }));
+            needleMesh.position.y = h + h * 0.22 + 2.2;
+
+            tower.add(roofMesh, roofWire, needleMesh);
           }
-          return new THREE.CanvasTexture(c);
+
+          tower.position.set(x, 0, z);
+          cityGroup.add(tower);
         };
 
-        const holoScreens = [];
-        [
-          { x: -13.5, y: 11.2, z: 2,  rotY: 0.42,  title: 'STRUCTURAL SLAB SPEC' },
-          { x: -6.8,  y: 12.6, z: -6, rotY: 0.22,  title: 'AS 3600 REINFORCEMENT' },
-          { x: 0.0,   y: 13.8, z: -10, rotY: 0.0,  title: 'SYDNEY CIVIL CAD' },
-          { x: 7.2,   y: 12.4, z: -5, rotY: -0.24, title: 'CLASS 2 FORMWORK' },
-          { x: 13.8,  y: 11.0, z: 2,  rotY: -0.44, title: 'EXCAVATION PROFILE' }
-        ].forEach((cfg, idx) => {
-          const mesh = new THREE.Mesh(
-            new THREE.PlaneGeometry(5.2, 3.2),
-            new THREE.MeshBasicMaterial({
-              map: createHoloPanelTexture(cfg.title),
-              transparent: true,
-              opacity: 0.85,
-              side: THREE.DoubleSide
-            })
-          );
-          mesh.position.set(cfg.x, cfg.y, cfg.z);
-          mesh.rotation.y = cfg.rotY;
-          mesh.userData = { baseX: cfg.x, baseY: cfg.y, phase: idx * 1.15 };
-          scene.add(mesh);
-          holoScreens.push(mesh);
-        });
+        addHoloTower(-7.8, -14, 2.8, 16.5, 2.8, true);
+        addHoloTower(6.8, -13.5, 2.7, 17.5, 2.7, true);
+        addHoloTower(-1.0, -16, 3.2, 15.0, 3.0, false);
+        addHoloTower(2.5, -18, 2.6, 13.5, 2.6, true);
+        addHoloTower(-13.0, -16, 2.5, 12.0, 2.5, false);
+        addHoloTower(12.8, -16, 2.5, 12.5, 2.5, false);
 
-        // Floating Ice Particles
-        const particleCount = 260;
+        scene.add(cityGroup);
+
+        // --- D. Floating Holographic Blueprint / Spec Screens (Procedural Canvas Texture) ---
+        const createHoloScreenTexture = (seed) => {
+          const c = document.createElement('canvas');
+          c.width = 320;
+          c.height = 200;
+          const ctx = c.getContext('2d');
+
+          // Translucent dark-cyan backdrop
+          ctx.fillStyle = 'rgba(7, 29, 64, 0.78)';
+          ctx.fillRect(0, 0, c.width, c.height);
+
+          // Outer glowing frame
+          ctx.strokeStyle = '#7dd3fc';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
+
+          // Top window bar
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.fillRect(6, 6, c.width - 12, 24);
+
+          // Window dots
+          ctx.fillStyle = '#e0f2fe';
+          for (let i = 0; i < 3; i++) {
+            ctx.beginPath();
+            ctx.arc(20 + i * 14, 18, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Procedural CAD / engineering spec lines
+          for (let row = 0; row < 10; row++) {
+            const y = 44 + row * 14;
+            const indent = ((row * 17 + seed * 13) % 3) * 16;
+            const lineLen = 65 + ((row * 37 + seed * 29) % 165);
+            ctx.fillStyle = row % 3 === 0 ? 'rgba(224, 242, 254, 0.85)' : 'rgba(56, 189, 248, 0.65)';
+            ctx.fillRect(18 + indent, y, Math.min(lineLen, c.width - 36 - indent), 5);
+          }
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.needsUpdate = true;
+          return tex;
+        };
+
+        const screenGroup = new THREE.Group();
+        const screenConfigs = [
+          { x: -13.5, y: 11.2, z: -2.0, ry: 0.55, w: 6.2, h: 3.9 },
+          { x: -7.2,  y: 12.8, z: -8.5, ry: 0.25, w: 5.8, h: 3.6 },
+          { x: 0.0,   y: 14.0, z: -11.5, ry: 0.0, w: 6.4, h: 4.0 },
+          { x: 7.4,   y: 12.6, z: -8.2, ry: -0.25, w: 5.8, h: 3.6 },
+          { x: 13.5,  y: 11.2, z: -2.0, ry: -0.55, w: 6.2, h: 3.9 }
+        ];
+
+        const holoScreens = screenConfigs.map((cfg, idx) => {
+          const geo = new THREE.PlaneGeometry(cfg.w, cfg.h);
+          const mat = new THREE.MeshBasicMaterial({
+            map: createHoloScreenTexture(idx + 1),
+            transparent: true,
+            opacity: 0.82,
+            side: THREE.DoubleSide,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(cfg.x, cfg.y, cfg.z);
+          mesh.rotation.y = cfg.ry;
+          mesh.userData = { baseY: cfg.y, baseX: cfg.x, phase: idx * 1.1 };
+          screenGroup.add(mesh);
+          return mesh;
+        });
+        scene.add(screenGroup);
+
+        // --- E. Floating Ice / Light Particles ---
+        const particleCount = 180;
         const pPositions = new Float32Array(particleCount * 3);
         for (let i = 0; i < particleCount; i++) {
-          pPositions[i * 3] = (Math.random() - 0.5) * 60;
-          pPositions[i * 3 + 1] = Math.random() * 28 + 0.5;
-          pPositions[i * 3 + 2] = (Math.random() - 0.5) * 90 - 15;
+          pPositions[i * 3] = (Math.random() - 0.5) * 48;
+          pPositions[i * 3 + 1] = Math.random() * 22 + 0.5;
+          pPositions[i * 3 + 2] = (Math.random() - 0.5) * 48;
         }
         const particleGeo = new THREE.BufferGeometry();
         particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
-        const particles = new THREE.Points(
-          particleGeo,
-          new THREE.PointsMaterial({
-            color: 0xbae6fd,
-            size: 0.16,
-            transparent: true,
-            opacity: 0.75,
-            blending: THREE.AdditiveBlending
-          })
-        );
+        const particleMat = new THREE.PointsMaterial({
+          color: 0xbae6fd,
+          size: 0.16,
+          transparent: true,
+          opacity: 0.75,
+          blending: THREE.AdditiveBlending
+        });
+        const particles = new THREE.Points(particleGeo, particleMat);
         scene.add(particles);
 
-        // Floating Geometric Wireframes in Deeper Scroll Zones
-        const floatWireMat = new THREE.LineBasicMaterial({
-          color: 0x38bdf8,
-          transparent: true,
-          opacity: 0.38
-        });
-        const floatShapes = [];
-        [
-          { x: -12, y: 12, z: -26, size: 2.2 },
-          { x: 13,  y: 15, z: -32, size: 2.6 },
-          { x: -10, y: 9,  z: -42, size: 2.0 },
-          { x: 11,  y: 11, z: -48, size: 2.4 },
-          { x: 0,   y: 18, z: -38, size: 3.0 }
-        ].forEach((sp, i) => {
-          const geo = i % 2 === 0
-            ? new THREE.OctahedronGeometry(sp.size, 0)
-            : new THREE.IcosahedronGeometry(sp.size, 0);
-          const wire = new THREE.LineSegments(new THREE.EdgesGeometry(geo), floatWireMat);
-          wire.position.set(sp.x, sp.y, sp.z);
-          wire.userData = { speed: 0.25 + i * 0.08, baseY: sp.y };
-          scene.add(wire);
-          floatShapes.push(wire);
-        });
-
-        // Scroll & Pointer Interactive State
-        let heroProgress = 0;
-        let pageProgress = 0;
-        let smoothHero = 0;
-        let smoothPage = 0;
+        // --- F. Scroll + Mouse / Touch Interactive State (Cached dimensions to prevent layout reflow) ---
+        let cachedHeroHeight = Math.max(heroSection.offsetHeight, 600);
+        let scrollProgress = 0;
+        let smoothScroll = 0;
         let targetMouseX = 0;
         let targetMouseY = 0;
         let smoothMouseX = 0;
         let smoothMouseY = 0;
+        let isHeroVisible = true;
+        let animFrameId = null;
 
         const updateScrollProgress = () => {
-          const maxHero = heroSection ? Math.max(heroSection.offsetHeight, 600) : 600;
-          heroProgress = Math.min(Math.max(window.scrollY / maxHero, 0), 1.35);
-          const maxDoc = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-          pageProgress = Math.min(Math.max(window.scrollY / maxDoc, 0), 1);
+          scrollProgress = Math.min(Math.max(window.scrollY / cachedHeroHeight, 0), 1.35);
         };
 
         window.addEventListener('scroll', updateScrollProgress, { passive: true });
         updateScrollProgress();
 
-        window.addEventListener(
-          'mousemove',
-          (e) => {
-            targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-            targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-          },
-          { passive: true }
-        );
+        window.addEventListener('mousemove', (e) => {
+          if (!isHeroVisible) return;
+          targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
 
-        window.addEventListener(
-          'touchmove',
-          (e) => {
-            if (e.touches && e.touches.length > 0) {
-              targetMouseX = (e.touches[0].clientX / window.innerWidth - 0.5) * 2;
-              targetMouseY = (e.touches[0].clientY / window.innerHeight - 0.5) * 2;
-            }
-          },
-          { passive: true }
-        );
+        window.addEventListener('touchmove', (e) => {
+          if (!isHeroVisible) return;
+          if (e.touches && e.touches.length > 0) {
+            targetMouseX = (e.touches[0].clientX / window.innerWidth - 0.5) * 2;
+            targetMouseY = (e.touches[0].clientY / window.innerHeight - 0.5) * 2;
+          }
+        }, { passive: true });
 
-        window.addEventListener('resize', () => {
-          const w = window.innerWidth;
-          const h = window.innerHeight;
+        // Responsive Resize Handler
+        const handleResize = () => {
+          const w = heroSection.clientWidth;
+          const h = heroSection.clientHeight;
           if (w === 0 || h === 0) return;
+          cachedHeroHeight = Math.max(h, 600);
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
           renderer.setSize(w, h, false);
-        });
+          updateScrollProgress();
+        };
+        window.addEventListener('resize', handleResize);
 
+        // --- G. Animation Loop (Pauses automatically when off-screen to eliminate scroll lag) ---
         const clock = new THREE.Clock();
         const animate = () => {
-          requestAnimationFrame(animate);
+          if (!isHeroVisible) {
+            animFrameId = null;
+            return;
+          }
+          animFrameId = requestAnimationFrame(animate);
           const elapsed = clock.getElapsedTime();
 
-          smoothHero += (heroProgress - smoothHero) * 0.08;
-          smoothPage += (pageProgress - smoothPage) * 0.06;
-          smoothMouseX += (targetMouseX - smoothMouseX) * 0.05;
-          smoothMouseY += (targetMouseY - smoothMouseY) * 0.05;
+          // Smooth interpolation for buttery scroll & mouse motion
+          smoothScroll += (scrollProgress - smoothScroll) * 0.12;
+          smoothMouseX += (targetMouseX - smoothMouseX) * 0.06;
+          smoothMouseY += (targetMouseY - smoothMouseY) * 0.06;
 
-          const orbitSway = Math.sin(smoothPage * Math.PI * 2) * 5.5;
-          camera.position.z = 24 - smoothPage * 44;
-          camera.position.y = 4.2 + smoothPage * 11.5 - smoothMouseY * 0.85;
-          camera.position.x = orbitSway + smoothMouseX * 2.2;
-          camera.lookAt(
-            smoothMouseX * 0.9 - orbitSway * 0.25,
-            5.2 + smoothPage * 6.5,
-            -12 - smoothPage * 32
-          );
+          // Camera flies forward down the glowing boulevard as user scrolls
+          camera.position.z = 24 - smoothScroll * 15.5;
+          camera.position.y = 4.2 + smoothScroll * 3.8 - smoothMouseY * 0.85;
+          camera.position.x = smoothMouseX * 2.2;
+          camera.lookAt(smoothMouseX * 0.8, 5.2 + smoothScroll * 1.4, -12);
 
+          // Animate glowing boulevard light pulses
+          pulseOrbs.forEach((orb) => {
+            const t = (elapsed * 0.22 + orb.userData.offset) % 1;
+            const z = 26 - t * 44;
+            const spread = 0.35 + (1 - t) * 1.45;
+            orb.position.set(orb.userData.lane * spread, 0.14, z);
+          });
+
+          // Gently float holographic screens & spread them slightly on scroll
           holoScreens.forEach((scr) => {
-            scr.position.y =
-              scr.userData.baseY + Math.sin(elapsed * 1.1 + scr.userData.phase) * 0.35 + smoothHero * 1.8;
-            scr.position.x = scr.userData.baseX * (1 + smoothHero * 0.12);
+            scr.position.y = scr.userData.baseY + Math.sin(elapsed * 1.1 + scr.userData.phase) * 0.35 + smoothScroll * 1.8;
+            scr.position.x = scr.userData.baseX * (1 + smoothScroll * 0.12);
           });
 
-          floatShapes.forEach((shape, i) => {
-            shape.rotation.x = elapsed * shape.userData.speed;
-            shape.rotation.y = elapsed * (shape.userData.speed * 0.8);
-            shape.position.y = shape.userData.baseY + Math.sin(elapsed * 0.9 + i) * 0.6;
-          });
-
-          particles.rotation.y = elapsed * 0.02 + smoothPage * 0.7;
+          // Subtle upward drift on ice particles
+          particles.rotation.y = elapsed * 0.025 + smoothScroll * 0.3;
           particles.position.y = (elapsed * 0.25) % 2.5;
 
+          // Subtle 3D depth parallax on the glowing foreground headline
           if (parallaxContent) {
-            const translateY = smoothHero * 36;
-            const scale = 1 - Math.min(smoothHero * 0.07, 0.09);
+            const translateY = (smoothScroll * 42).toFixed(2);
+            const scale = (1 - Math.min(smoothScroll * 0.08, 0.1)).toFixed(4);
             parallaxContent.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
           }
 
           renderer.render(scene, camera);
         };
 
+        // Pause WebGL rendering when Hero is scrolled out of view & resume seamlessly before it re-enters
+        if ('IntersectionObserver' in window) {
+          const heroObserver = new IntersectionObserver(
+            (entries) => {
+              const visible = entries[0].isIntersecting;
+              isHeroVisible = visible;
+              if (visible && !animFrameId) {
+                // Snap scroll state so scrolling back up into hero is instant and lag-free
+                updateScrollProgress();
+                smoothScroll = scrollProgress;
+                animate();
+              }
+            },
+            { rootMargin: '250px 0px 250px 0px', threshold: 0 }
+          );
+          heroObserver.observe(heroSection);
+        }
+
         animate();
       } catch (err) {
-        console.warn('3D Scene fallback active:', err);
+        console.warn('3D Hero fallback active:', err);
       }
     };
 
